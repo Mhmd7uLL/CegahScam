@@ -67,14 +67,19 @@ export default function Home() {
               </p>
               <Link
                 to="/emergency"
-                className="mt-6 inline-block rounded-2xl bg-[#2b86c4] px-7 py-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl"
+                className="mt-6 hidden rounded-2xl lg:inline-block bg-[#2b86c4] px-7 py-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl"
               >
                 Laporkan
               </Link>
             </div>
           </div>
 
-          <ol data-stagger className="mx-auto flex w-full max-w-md flex-col rounded-[28px] bg-white px-6 py-7 shadow-md sm:px-8">
+          <div className="mx-auto flex w-full max-w-md flex-col gap-5">
+          <div className="rounded-[28px] bg-white px-6 py-7 shadow-md sm:px-8">
+          <p className="mb-5 text-[13px] font-semibold uppercase tracking-wider text-[#2b86c4]">
+            Alurnya ada 3 langkah
+          </p>
+          <ol data-stagger className="flex flex-col">
             {REPORT_STEPS.map((step, i) => (
               <li key={step.title} className="flex gap-4">
                 <span className="flex flex-col items-center">
@@ -92,6 +97,17 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 border-t border-[#E3ECF5] pt-4 text-[13px] leading-relaxed text-[#5B6B7B]">
+            Laporan tidak terkirim otomatis. Kamu yang memutuskan kapan dan ke mana melapor.
+          </p>
+          </div>
+          <Link
+            to="/emergency"
+            className="block rounded-2xl bg-[#2b86c4] py-3.5 text-center font-semibold text-white shadow-lg transition duration-200 hover:bg-[#47a8e4] active:scale-[0.98] lg:hidden"
+          >
+            Laporkan sekarang
+          </Link>
+          </div>
         </div>
       </section>
 
