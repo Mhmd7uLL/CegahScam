@@ -57,18 +57,18 @@ export default function RiskPreview() {
   return (
     <div
       ref={rootRef}
-      className="grid w-full items-center justify-items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-6 lg:gap-y-6"
+      className="grid w-full items-center justify-items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:pl-24 lg:gap-x-6 lg:gap-y-6"
     >
       <h2 className="max-w-[420px] text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:col-start-1 lg:row-start-1 lg:justify-self-end lg:self-end lg:text-left lg:text-[36px]">
         Tempel pesannya, kami tandai bagian yang bahaya
       </h2>
 
-      <div className="relative my-4 -translate-x-10 lg:my-0 sm:translate-x-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
+      <div className="relative my-4 lg:my-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
         <img
           src={kaget}
           alt=""
           aria-hidden
-          className={`absolute -right-24 bottom-0 z-0 w-36 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
+          className={`absolute -right-[72px] bottom-0 z-0 w-32 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
             flagged ? "translate-x-0 rotate-6 opacity-100 lg:-rotate-6" : "-translate-x-12 opacity-0 lg:translate-x-16"
           }`}
         />
