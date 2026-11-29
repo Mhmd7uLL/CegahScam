@@ -63,21 +63,21 @@ export default function RiskPreview() {
         Tempel pesannya, kami tandai bagian yang bahaya
       </h2>
 
-      <div className="relative my-4 -translate-x-6 lg:my-0 lg:translate-x-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
+      <div className="relative order-3 my-4 -translate-x-10 lg:order-none lg:my-0 lg:translate-x-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
         <img
           src={kaget}
           alt=""
           aria-hidden
-          className={`absolute -right-[min(92px,calc(50vw-78px))] bottom-2 z-0 w-36 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
+          className={`absolute -right-[min(110px,calc(50vw-85px))] bottom-2 z-0 w-44 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
             flagged ? "translate-x-0 rotate-6 opacity-100 lg:-rotate-6" : "-translate-x-12 opacity-0 lg:translate-x-16"
           }`}
         />
-        <div className="relative z-10 w-[190px] sm:w-[260px]">
+        <div className="relative z-10 w-[240px] sm:w-[260px]">
           <RiskGauge value={scored ? SAMPLE_SCORE : 0} size={260} colors={["#FBD38D", "#F59E0B"]} />
         </div>
       </div>
 
-      <div className="flex w-full max-w-[420px] flex-col gap-2 lg:col-start-1 lg:row-start-2 lg:justify-self-end lg:self-start">
+      <div className="order-2 flex w-full max-w-[420px] flex-col gap-2 lg:order-none lg:col-start-1 lg:row-start-2 lg:justify-self-end lg:self-start">
         <p className="text-[12px] font-semibold text-[#8FA9C4]">+62 812-xxxx-0917 · nomor tidak dikenal</p>
         <p className="w-fit rounded-[18px] rounded-tl-md bg-white px-4 py-2.5 text-[15px] text-[#26384A] shadow-sm">
           Halo Kak, ini dari CS Program Hadiah.
@@ -101,7 +101,7 @@ export default function RiskPreview() {
 
       <Link
         to="/analysis"
-        className={`rounded-2xl bg-[#2b86c4] px-7 py-3 font-semibold text-white shadow-lg transition duration-500 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl lg:col-start-3 lg:row-start-3 lg:ml-16 lg:justify-self-start ${
+        className={`order-4 rounded-2xl bg-[#2b86c4] px-7 py-3 lg:order-none font-semibold text-white shadow-lg transition duration-500 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl lg:col-start-3 lg:row-start-3 lg:ml-16 lg:justify-self-start ${
           scored ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
