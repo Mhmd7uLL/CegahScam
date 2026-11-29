@@ -100,11 +100,11 @@ export default function Home() {
         className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center"
       >
         <div className="flex flex-col gap-8 lg:gap-10">
-          <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px] lg:mb-12">
+          <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px] lg:mb-4">
             Ingin periksa atau belajar dulu?
           </h1>
-          <div className="relative mx-auto flex w-full max-w-[900px] flex-col items-center gap-8 md:min-h-[500px] md:block md:gap-6">
-            <div className="pointer-events-none absolute left-1/2 top-[35px] hidden aspect-square w-[430px] -translate-x-1/2 rounded-full border border-[#ADCEFF]/60 bg-[#ADCEFF]/10 md:block">
+          <div className="relative mx-auto flex w-full max-w-[900px] flex-col items-center gap-8 md:min-h-[430px] md:block md:gap-6">
+            <div className="pointer-events-none absolute left-1/2 top-[10px] hidden aspect-square w-[400px] -translate-x-1/2 rounded-full border border-[#ADCEFF]/60 bg-[#ADCEFF]/10 md:block">
               <div className="absolute inset-[25px] rounded-full border border-[#ADCEFF]/50 bg-[#ADCEFF]/10">
                 <div className="absolute inset-[40px] rounded-full border border-[#ADCEFF]/40 bg-[#ADCEFF]/10" />
               </div>
@@ -130,17 +130,17 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative z-10 md:absolute md:left-1/2 md:top-[40px] md:-translate-x-1/2">
+            <div className="relative z-10 md:absolute md:left-1/2 md:top-[20px] md:-translate-x-1/2">
               <Robot
                 src={body2}
                 alt="Maskot CegahScam"
                 motion="bob"
                 interactive
-                className="h-45 w-45 object-contain sm:h-72 sm:w-72 md:h-[320px] md:w-[320px]"
+                className="h-45 w-45 object-contain sm:h-72 sm:w-72 md:h-[300px] md:w-[300px]"
               />
             </div>
 
-            <div data-enter="right" className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:right-0 md:top-[210px] md:w-60">
+            <div data-enter="right" className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:right-0 md:top-[170px] md:w-60">
               <div className="flex h-16 items-center justify-center rounded-[25px] bg-[#2b86c4] text-[22px] font-bold text-white shadow-sm sm:h-20 sm:text-[25px]">
                 BELAJAR
               </div>
