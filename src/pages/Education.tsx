@@ -9,6 +9,9 @@ import heroRobot from "../assets/Robots/robot-baca.webp";
 import eduRobot from "../assets/Robots/robot-senang.webp";
 import robotModus from "../assets/Robots/robot-detektif.webp";
 import robotChat from "../assets/Robots/robot-hp.webp";
+import robotKamus from "../assets/Robots/robot-perisai.webp";
+import robotBingung from "../assets/Robots/robot-mikir.webp";
+import robotKuis from "../assets/Robots/robot-kaget.webp";
 import Robot from "../components/Robot";
 import useEnterOnView from "../hooks/useEnterOnView";
 
@@ -195,27 +198,10 @@ const chatExamples = [
   },
 ];
 
-type SectionHeadingProps = {
-  title: string;
-  description: string;
-};
-
-function SectionHeading({ title, description }: SectionHeadingProps) {
-  return (
-    <div className="mb-8 lg:mb-10">
-      <h2 className="max-w-2xl text-balance text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-        {title}
-      </h2>
-      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#52789A] lg:text-[15px]">
-        {description}
-      </p>
-    </div>
-  );
-}
-
 export default function Education() {
   const [query, setQuery] = useState("");
   const [activeChat, setActiveChat] = useState(0);
+  const [quizPick, setQuizPick] = useState<"asli" | "scam" | null>(null);
   useEnterOnView();
 
   const keyword = query.trim().toLowerCase();
@@ -232,13 +218,21 @@ export default function Education() {
           id="hero-section"
           className="flex min-h-[calc(100svh-7rem)] items-stretch justify-center lg:items-center lg:min-h-[calc(100dvh_-_12rem)]"
         >
-          <div className="grid w-full content-evenly gap-6 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-8 lg:min-h-[420px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-6 lg:gap-y-10 lg:py-3 lg:ps-16 lg:pr-12 xl:ps-24">
+          <div className="relative grid w-full content-evenly gap-6 rounded-[32px] bg-white/50 px-5 py-10 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-10 lg:min-h-[480px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-10 lg:gap-y-6 lg:py-8 lg:ps-16 lg:pr-14 xl:ps-24">
             <div className="order-2 text-center lg:col-start-1 lg:row-start-1 lg:text-left">
-              <h1 className="text-balance text-[32px] font-bold leading-tight text-[#446685] sm:text-[36px] lg:text-[40px]">
-                <span className="cs-line"><span style={{ animationDelay: "0.1s" }}>Yuk kenali scam,</span></span>
+              <h1 className="text-[36px] font-bold leading-[1.05] tracking-tight text-[#26384A] sm:text-[48px] lg:text-[60px]">
+                <span className="cs-line">
+                  <span style={{ animationDelay: "0.1s" }}>
+                    Yuk kenali{" "}
+                    <span className="relative inline-block px-1">
+                      <span aria-hidden className="cs-highlight absolute inset-x-0 bottom-[0.08em] top-[0.45em] -z-10 -rotate-1 rounded-sm bg-[#FDE68A]" />
+                      scam,
+                    </span>
+                  </span>
+                </span>
                 <span className="cs-line"><span style={{ animationDelay: "0.24s" }}>sebelum terjadi.</span></span>
               </h1>
-              <p style={{ animationDelay: "0.5s" }} className="cs-enter mx-auto mt-3 max-w-xl text-[13px] leading-relaxed text-[#3F4E5E] sm:text-[14px] lg:mx-0 lg:text-[15px]">
+              <p style={{ animationDelay: "0.5s" }} className="cs-enter mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-[#3F4E5E] sm:text-[17px] lg:mx-0">
                 Pelajari cara penipuan bekerja, tanda-tanda yang perlu
                 diperhatikan, dan langkah sederhana untuk melindungi diri.
               </p>
@@ -247,45 +241,49 @@ export default function Education() {
             <div className="cs-robot-in relative order-1 mx-auto w-fit lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
               <div
                 aria-hidden
-                className="absolute inset-x-6 bottom-4 top-10 -z-10 rounded-full bg-[#ADCEFF]/40 blur-2xl"
+                className="cs-enter-scale absolute left-1/2 top-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#D6E8FF_0%,rgba(214,232,255,0)_70%)]"
               />
               <Robot
                 src={heroRobot}
                 alt="Maskot CegahScam sedang membaca buku"
                 motion="float"
                 interactive
-                className="w-72 object-contain sm:w-72 lg:h-[clamp(280px,50vh,440px)] lg:w-auto"
+                className="w-72 object-contain sm:w-72 lg:h-[clamp(320px,56vh,480px)] lg:w-auto"
               />
               <ul
                 aria-label="Contoh modus yang dibahas"
-                className="pointer-events-none hidden text-[11px] min-[420px]:block font-semibold text-[#446685] sm:text-[12px]"
+                className="pointer-events-none hidden text-[11.5px] min-[420px]:block font-semibold leading-tight text-[#26384A] sm:text-[12.5px]"
               >
-                <li style={{ animationDelay: "1s" }} className="cs-card-in absolute -left-10 top-[12%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-16">
-                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#47a8e4]" />Panggilan tak dikenal
-                </li>
-                <li style={{ animationDelay: "1.2s" }} className="cs-card-in absolute -right-8 top-[38%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-right-14">
-                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#F59E0B]" />Peringatan palsu
-                </li>
-                <li style={{ animationDelay: "1.4s" }} className="cs-card-in absolute -left-6 bottom-[14%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-12">
-                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#EF4444]" />Data dicuri
-                </li>
+                {[
+                  { text: "Panggilan tak dikenal", pos: "-left-8 top-[10%] sm:-left-14", tilt: "-rotate-6", delay: "1s" },
+                  { text: "Peringatan palsu", pos: "-right-3 top-[40%] sm:-right-6", tilt: "rotate-3", delay: "1.2s" },
+                  { text: "Data dicuri", pos: "-left-4 bottom-[12%] sm:-left-10", tilt: "-rotate-2", delay: "1.4s" },
+                ].map((note) => (
+                  <li key={note.text} style={{ animationDelay: note.delay }} className={`cs-card-in absolute ${note.pos}`}>
+                    <span className={`relative block ${note.tilt} rounded-[3px] bg-[#FFF8DC] px-3 pb-2 pt-3 shadow-[2px_3px_0_rgba(68,102,133,0.18)]`}>
+                      <span aria-hidden className="absolute -top-1.5 left-1/2 h-3 w-9 -translate-x-1/2 rotate-2 bg-[#ADCEFF]/70" />
+                      {note.text}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div style={{ animationDelay: "0.65s" }} className="cs-enter order-3 flex flex-col gap-3 sm:flex-row sm:justify-center lg:col-start-1 lg:row-start-2 lg:justify-start">
               <a
                 href="#modus"
-                className="rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:text-base"
+                className="rounded-2xl bg-[#2b86c4] px-6 py-3 text-center text-[15px] font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-lg sm:text-base"
               >
                 Mulai dari modus terkini
               </a>
               <Link
                 to="/analysis"
-                className="rounded-2xl border border-[#47a8e4]/60 bg-white px-6 py-2.5 text-center text-sm font-semibold text-[#2E86B7] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#47a8e4] hover:bg-[#EAF6FD] sm:text-base"
+                className="rounded-2xl bg-white px-6 py-3 text-center text-[15px] font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg sm:text-base"
               >
                 Periksa pesan mencurigakan
               </Link>
             </div>
+
           </div>
         </section>
 
@@ -300,7 +298,8 @@ export default function Education() {
             />
 
             <div className="text-center lg:text-left">
-              <h2 className="text-balance text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Bab 1 · Kenali modusnya</span>
+              <h2 className="mt-1 text-balance text-[26px] font-bold leading-tight text-[#26384A] sm:text-[32px] lg:text-[40px]">
                 Modus Scam Terkini
               </h2>
               <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#52789A] lg:text-[15px]">
@@ -311,11 +310,14 @@ export default function Education() {
           </div>
 
           <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {modus.map((item) => (
+            {modus.map((item, i) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-white/70 bg-white/65 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#A5C6FF] hover:bg-white hover:shadow-lg sm:p-6"
+                className="group rounded-2xl border border-white/70 bg-white/65 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#A5C6FF] hover:bg-white hover:shadow-lg sm:p-6"
               >
+                <span className="mb-2 block text-[32px] font-black leading-none tracking-tight text-[#F59E0B]/80 transition-colors duration-200 group-hover:text-[#F59E0B]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h3 className="text-[17px] font-bold leading-snug text-[#446685]">
                   {item.title}
                 </h3>
@@ -324,6 +326,48 @@ export default function Education() {
                 </p>
               </article>
             ))}
+          </div>
+
+          <div data-enter="up" className="mt-8 flex flex-col items-center gap-5 rounded-[28px] bg-white/70 p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6 lg:mt-10 lg:px-10">
+            <img src={robotKuis} alt="" aria-hidden className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32" />
+            <div className="w-full text-center sm:text-left">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Coba tebak</span>
+              <p className="mt-1 text-[15px] font-semibold leading-snug text-[#26384A] sm:text-[17px]">
+                “Halo, saya CS bank. Mohon kirim kode OTP yang barusan masuk untuk verifikasi akun.”
+              </p>
+              {quizPick === null ? (
+                <div className="mt-4 flex justify-center gap-2 sm:justify-start">
+                  <button
+                    type="button"
+                    onClick={() => setQuizPick("asli")}
+                    className="min-w-[110px] rounded-2xl bg-white px-5 py-2.5 text-sm font-semibold text-[#2b86c4] shadow-md transition hover:-translate-y-0.5 hover:bg-[#EAF6FD]"
+                  >
+                    Asli
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuizPick("scam")}
+                    className="min-w-[110px] rounded-2xl bg-white px-5 py-2.5 text-sm font-semibold text-[#C2410C] shadow-md transition hover:-translate-y-0.5 hover:bg-[#FFF3E0]"
+                  >
+                    Penipuan
+                  </button>
+                </div>
+              ) : (
+                <p role="status" className="cs-swap mt-4 text-[14px] leading-relaxed text-[#3F4E5E]">
+                  <span className={`font-bold ${quizPick === "scam" ? "text-[#15803D]" : "text-[#C2410C]"}`}>
+                    {quizPick === "scam" ? "Tepat! " : "Hampir kena! "}
+                  </span>
+                  Ini modus <b>Fake Customer Service</b>. Bank nggak pernah minta OTP, lewat chat atau telepon sekalipun.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setQuizPick(null)}
+                    className="font-semibold text-[#2b86c4] underline underline-offset-2 hover:text-[#47a8e4]"
+                  >
+                    Ulangi
+                  </button>
+                </p>
+              )}
+            </div>
           </div>
         </section>
 
@@ -338,7 +382,8 @@ export default function Education() {
             />
 
             <div className="text-center lg:text-left">
-              <h2 className="text-balance text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Bab 2 · Lihat contohnya</span>
+              <h2 className="mt-1 text-balance text-[26px] font-bold leading-tight text-[#26384A] sm:text-[32px] lg:text-[40px]">
                 Pola Chat Scam yang Sering Terjadi
               </h2>
               <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#52789A] lg:text-[15px]">
@@ -349,7 +394,7 @@ export default function Education() {
           </div>
 
           <div>
-            <div className="flex flex-wrap gap-x-6 border-b border-[#446685]/15">
+            <div className="flex flex-wrap gap-2">
               {chatExamples.map((item, index) => {
                 const isActive = activeChat === index;
 
@@ -359,32 +404,31 @@ export default function Education() {
                     type="button"
                     onClick={() => setActiveChat(index)}
                     aria-pressed={isActive}
-                    className={`relative -mb-px pb-3 text-sm font-semibold transition ${
+                    className={`rounded-2xl px-5 py-2.5 text-sm font-semibold shadow-md transition duration-200 hover:-translate-y-0.5 ${
                       isActive
-                        ? "text-[#111827]"
-                        : "text-[#52789A] hover:text-[#446685]"
+                        ? "bg-[#2b86c4] text-white"
+                        : "bg-white text-[#2b86c4] hover:bg-[#EAF6FD]"
                     }`}
                   >
                     {item.label}
-                    {isActive && (
-                      <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#446685]" />
-                    )}
                   </button>
                 );
               })}
             </div>
 
             <div key={activeChat} className="cs-swap mt-6 grid gap-6 sm:grid-cols-[220px_1fr] sm:gap-8">
-              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl shadow-lg sm:h-full">
-                <img
-                  src={chatExamples[activeChat].image}
-                  alt={chatExamples[activeChat].alt}
-                  className="aspect-[9/18] w-full object-cover object-top sm:h-full"
-                />
+              <div className="relative mx-auto w-full max-w-[220px] sm:h-full">
+                <div className="overflow-hidden rounded-xl shadow-lg sm:h-full">
+                  <img
+                    src={chatExamples[activeChat].image}
+                    alt={chatExamples[activeChat].alt}
+                    className="aspect-[9/18] w-full object-cover object-top sm:h-full"
+                  />
+                </div>
               </div>
 
               <div className="flex flex-col rounded-2xl bg-white p-5 shadow-sm sm:p-6">
-                <h3 className="text-xl font-bold text-[#446685]">
+                <h3 className="text-xl font-bold text-[#26384A]">
                   {chatExamples[activeChat].title}
                 </h3>
                 <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[#3F4E5E]">
@@ -401,7 +445,7 @@ export default function Education() {
                         key={flag}
                         className="flex gap-2.5 text-[13px] leading-relaxed text-[#3F4E5E]"
                       >
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#E11D48]" />
+                        <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#E11D48]" />
                         {flag}
                       </li>
                     ))}
@@ -409,12 +453,14 @@ export default function Education() {
                 </div>
 
                 <div className="mt-auto pt-5">
-                  <p className="text-[13px] font-bold text-[#111827]">
-                    Yang perlu dilakukan
-                  </p>
-                  <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-[#3F4E5E]">
-                    {chatExamples[activeChat].action}
-                  </p>
+                  <div className="rounded-xl bg-[#EAF6FD] px-4 py-3">
+                    <p className="text-[13px] font-bold text-[#2b86c4]">
+                      Yang perlu dilakukan
+                    </p>
+                    <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-[#3F4E5E]">
+                      {chatExamples[activeChat].action}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -422,10 +468,26 @@ export default function Education() {
         </section>
 
         <section id="glosarium" className="mt-20 scroll-mt-32 lg:mt-24">
-          <SectionHeading
-            title="Kamus Keamanan Digital"
-            description="Kenali istilah penting seputar penipuan digital agar kamu lebih waspada dan terlindungi."
-          />
+          <div data-enter="up" className="mb-8 flex flex-col items-center gap-6 rounded-[30px] bg-white/50 p-5 shadow-sm sm:p-7 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
+            <Robot
+              src={robotKamus}
+              alt="Maskot CegahScam memegang perisai"
+              motion="float"
+              interactive
+              className="w-40 shrink-0 object-contain drop-shadow-xl sm:w-48 lg:order-2 lg:mx-auto lg:w-full lg:max-w-[240px]"
+            />
+
+            <div className="text-center lg:order-1 lg:text-left">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Bab 3 · Pahami istilahnya</span>
+              <h2 className="mt-1 text-balance text-[26px] font-bold leading-tight text-[#26384A] sm:text-[32px] lg:text-[40px]">
+                Kamus Keamanan Digital
+              </h2>
+              <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#52789A] lg:text-[15px]">
+                Kenali istilah penting seputar penipuan digital agar kamu lebih
+                waspada dan terlindungi.
+              </p>
+            </div>
+          </div>
 
           <div data-enter="up" className="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm sm:p-7">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -478,9 +540,12 @@ export default function Education() {
                 ))}
               </div>
             ) : (
-              <p className="mt-6 rounded-xl bg-white/70 px-4 py-8 text-center text-sm text-[#52789A]">
-                Belum ada istilah yang cocok. Coba kata kunci lain.
-              </p>
+              <div className="mt-6 flex flex-col items-center gap-2 rounded-xl bg-white/70 px-4 py-6 text-center">
+                <img src={robotBingung} alt="" aria-hidden className="h-24 w-24 object-contain" />
+                <p className="text-sm text-[#52789A]">
+                  Belum ada istilah yang cocok. Coba kata kunci lain.
+                </p>
+              </div>
             )}
           </div>
         </section>
@@ -501,6 +566,12 @@ export default function Education() {
                 pengobatan.”
               </blockquote>
               <p className="mt-4 text-sm text-white/75">— Benjamin Franklin</p>
+              <Link
+                to="/analysis"
+                className="mt-7 inline-block rounded-2xl bg-white px-6 py-3 text-[15px] font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg"
+              >
+                Cek pesan mencurigakan
+              </Link>
             </div>
           </div>
         </section>
