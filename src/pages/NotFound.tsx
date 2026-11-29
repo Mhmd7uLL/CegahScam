@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 
+import robotTidur from "../assets/Robots/robot-tidur.webp";
+import Robot from "../components/Robot";
+
 const quickLinks = [
   {
     to: "/analysis",
@@ -32,47 +35,44 @@ export default function NotFound() {
         />
 
         <div className="relative">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF2FF] text-[#1E40AF] shadow-lg shadow-[#446685]/10 sm:h-20 sm:w-20">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          <div className="relative mx-auto w-fit">
+            <span
               aria-hidden="true"
-              className="h-8 w-8 sm:h-10 sm:w-10"
-            >
-              <path d="M12 3 4.5 6v5.2c0 4.4 3 8.1 7.5 9.8 4.5-1.7 7.5-5.4 7.5-9.8V6L12 3Z" />
-              <path d="M9.9 9.9a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.2.9-1.2 1.7" />
-              <path d="M12 16.6h.01" />
-            </svg>
+              className="absolute inset-x-6 bottom-2 h-5 rounded-[50%] bg-[#446685]/15 blur-[4px]"
+            />
+            <Robot
+              src={robotTidur}
+              alt="Maskot CegahScam ketiduran sambil memegang peta terbalik"
+              motion="bob"
+              interactive
+              className="relative w-44 object-contain sm:w-52"
+            />
           </div>
 
-          <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#52789A]">
+          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
             Error 404
           </p>
 
-          <h1 className="mt-2 text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-            Halaman tidak ditemukan
+          <h1 className="mt-2 text-[26px] font-bold leading-tight text-[#26384A] sm:text-[32px] lg:text-[40px]">
+            Waduh, robotnya nyasar
           </h1>
 
           <p className="mx-auto mt-3 max-w-lg text-[14px] leading-relaxed text-[#3F4E5E] sm:text-[15px]">
-            Tautan yang kamu buka mungkin salah ketik, sudah dipindahkan, atau
-            tidak pernah ada. Tenang, kamu masih bisa lanjut memakai fitur
-            CegahScam lewat tombol di bawah ini.
+            Halaman ini tidak ditemukan. Tautannya mungkin salah ketik, sudah
+            dipindahkan, atau memang tidak pernah ada. Yuk balik lewat tombol
+            di bawah.
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/"
-              className="w-full rounded-2xl bg-[#3385FF] px-7 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-xl sm:w-auto sm:text-base"
+              className="w-full rounded-2xl bg-[#2b86c4] px-7 py-3 text-center text-[15px] font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-lg sm:w-auto sm:text-base"
             >
               Kembali ke Beranda
             </Link>
             <Link
               to="/analysis"
-              className="w-full rounded-2xl bg-[#ADCEFF] px-7 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:w-auto sm:text-base"
+              className="w-full rounded-2xl bg-white px-7 py-3 text-center text-[15px] font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg sm:w-auto sm:text-base"
             >
               Mulai Analisis
             </Link>
