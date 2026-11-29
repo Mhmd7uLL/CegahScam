@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { showLoginAlert } from "../utils/authAlert";
 
 import robot1 from "../assets/Robots/robot-kaget.webp";
-import robot2 from "../assets/Robots/robot-toa.webp";
+import robot2 from "../assets/Robots/robot-kartu.webp";
 import Robot from "../components/Robot";
 import EmergencyHook from "../components/EmergencyHook";
 

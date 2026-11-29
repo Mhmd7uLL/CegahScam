@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import BackLink from "../../components/BackLink";
 import EmergencyHook from "../../components/EmergencyHook";
 import Robot from "../../components/Robot";
-import robotChat from "../../assets/Robots/robot-hp.webp";
+import robotLetter from "../../assets/Robots/robot-amplop.webp";
 import robotMagnifier from "../../assets/Robots/robot-detektif.webp";
 import {
   buildDetailsHtml,
@@ -263,7 +263,7 @@ const REPORT_COPY: Record<ReportKind, ReportCopy> = {
     contactNote:
       "Gunakan kanal resmi bank yang dianalisis. Jangan pernah mengirimkan OTP atau PIN kepada pihak mana pun.",
     formPath: "/emergency/financial",
-    mascot: robotChat,
+    mascot: robotLetter,
     speech: "Tenang, aku bantu rapikan!",
   },
 };
