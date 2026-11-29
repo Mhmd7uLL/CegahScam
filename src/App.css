@@ -99,7 +99,7 @@
   }
 
   .form-legend {
-    @apply flex items-center gap-2.5 font-semibold text-[#26384A];
+    @apply flex items-start gap-2.5 font-semibold leading-6 text-[#26384A];
   }
 
   .form-badge {
@@ -111,11 +111,15 @@
   }
 
   .form-choices {
-    @apply flex flex-wrap gap-x-6 gap-y-1;
+    @apply grid grid-cols-2 gap-2 sm:grid-cols-4;
+  }
+
+  .form-choices-list {
+    @apply grid gap-2 sm:grid-cols-2;
   }
 
   .form-choice {
-    @apply flex items-center gap-2.5 rounded-lg py-1 text-sm leading-snug text-[#3F4E5E] transition hover:text-[#26384A];
+    @apply flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#C9D7E3] bg-white/70 px-3.5 py-2.5 text-sm leading-snug text-[#3F4E5E] transition-colors duration-150 hover:border-[#8FB0CC] hover:bg-white has-[:checked]:border-[#52789A] has-[:checked]:bg-[#EAF2F9] has-[:checked]:font-semibold has-[:checked]:text-[#26384A] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#A5C6FF];
   }
 
   .form-choice input {

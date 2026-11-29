@@ -256,7 +256,7 @@ export default function DataBreach() {
                 </span>
               </span>
             </legend>
-            <div className="flex flex-col gap-1">
+            <div className="form-choices-list">
               <label className="form-choice">
                 <input
                   type="checkbox"
@@ -352,7 +352,7 @@ export default function DataBreach() {
               </span>
             </legend>
 
-            <div className="flex flex-col gap-1">
+            <div className="form-choices-list">
               <label className="form-choice"
                 onClick={() => setKanalMedia("whatsapp")}
               >
@@ -394,7 +394,7 @@ export default function DataBreach() {
               </span>
             </legend>
 
-            <div className="flex flex-col gap-1">
+            <div className="form-choices-list">
               <label className="form-choice"
               >
                 <input
@@ -559,10 +559,10 @@ export default function DataBreach() {
 
               </span>
             </legend>
-            <input
-              type="text"
+            <textarea
+              rows={4}
               placeholder="Contoh : waktu itu ketika saya ...."
-              className="form-input"
+              className="form-input min-h-[110px] resize-y leading-relaxed"
               value={detailKronologi}
               onChange={(e) => setDetailKronologi(e.target.value)}
             />

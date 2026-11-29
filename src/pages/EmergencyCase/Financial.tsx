@@ -391,7 +391,7 @@ export default function Financial() {
               </span>
             </legend>
 
-            <div className="flex flex-col gap-1">
+            <div className="form-choices-list">
               <label className="form-choice">
                 <input
                   type="radio"
@@ -449,7 +449,7 @@ export default function Financial() {
               </span>
             </legend>
 
-            <div className="flex flex-col gap-1">
+            <div className="form-choices-list">
               <label className="form-choice">
                 <input
                   type="checkbox"
@@ -605,10 +605,10 @@ export default function Financial() {
               <span className="ml-1 font-normal text-slate-400">
               </span>
             </legend>
-            <input
-              type="text"
+            <textarea
+              rows={4}
               placeholder="Contoh : waktu itu ketika saya ...."
-              className="form-input"
+              className="form-input min-h-[110px] resize-y leading-relaxed"
               defaultValue={draft?.detailKronologi ?? ""}
               onChange={(e) => setDetailKronologi(e.target.value)}
             />
