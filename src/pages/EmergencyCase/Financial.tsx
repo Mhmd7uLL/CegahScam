@@ -276,7 +276,7 @@ export default function Financial() {
         </div>
       </div>
 
-      <div id="body-input" className="reveal form-card">
+      <div id="body-input" className="animate-fade-in form-card">
         <div id="title" className="form-title">
           <h1>Laporkan kerugian finansial kamu</h1>
         </div>

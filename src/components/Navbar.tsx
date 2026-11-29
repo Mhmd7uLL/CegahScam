@@ -76,8 +76,8 @@ function ProfileMenu() {
         aria-expanded={open}
         aria-label={`Menu akun ${name}`}
         title={name}
-        className={`group flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/80 p-[2px] shadow-lg shadow-[#446685]/10 backdrop-blur-md transition duration-200 hover:bg-white hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
-          open ? "bg-white ring-1 ring-[#47a8e4]" : ""
+        className={`group flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-lg shadow-[#446685]/15 transition duration-200 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
+          open ? "ring-2 ring-[#47a8e4]" : ""
         }`}
       >
         <Avatar className="h-full w-full transition-transform duration-200 group-hover:scale-[1.04]" />

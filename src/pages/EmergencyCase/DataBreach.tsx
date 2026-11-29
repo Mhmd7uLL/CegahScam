@@ -233,7 +233,7 @@ export default function DataBreach() {
         </div>
       </div>
 
-      <div id="body-input" className="reveal form-card">
+      <div id="body-input" className="animate-fade-in form-card">
         <div id="title" className="form-title">
           <h1>Laporkan kebocoran data kamu</h1>
         </div>

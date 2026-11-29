@@ -62,7 +62,7 @@ export default function Emergency() {
 
       <div
         id="body-section"
-        className="reveal mx-auto mt-8 flex w-full max-w-6xl flex-col items-center rounded-[30px] bg-white/50 px-4 py-8 shadow-xl sm:px-6 lg:mt-10 lg:rounded-[50px]"
+        className="animate-fade-in mx-auto mt-8 flex w-full max-w-6xl flex-col items-center rounded-[30px] bg-white/50 px-4 py-8 shadow-xl sm:px-6 lg:mt-10 lg:rounded-[50px]"
       >
         <div id="title" className="my-6 text-center sm:my-10">
           <h1 className="text-xl font-bold leading-tight text-[#446685] sm:text-2xl">

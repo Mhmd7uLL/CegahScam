@@ -10,6 +10,7 @@ import eduRobot from "../assets/Robots/robot-senang.webp";
 import robotModus from "../assets/Robots/robot-detektif.webp";
 import robotChat from "../assets/Robots/robot-hp.webp";
 import Robot from "../components/Robot";
+import useEnterOnView from "../hooks/useEnterOnView";
 
 const modus = [
   {
@@ -215,6 +216,7 @@ function SectionHeading({ title, description }: SectionHeadingProps) {
 export default function Education() {
   const [query, setQuery] = useState("");
   const [activeChat, setActiveChat] = useState(0);
+  useEnterOnView();
 
   const keyword = query.trim().toLowerCase();
   const filteredGlossary = keyword
@@ -225,24 +227,24 @@ export default function Education() {
 
   return (
     <div className="w-full pb-20 pt-24 lg:pt-28">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <section
           id="hero-section"
-          className="flex items-center justify-center lg:min-h-[calc(100dvh_-_12rem)]"
+          className="flex min-h-[calc(100svh-7rem)] items-stretch justify-center lg:items-center lg:min-h-[calc(100dvh_-_12rem)]"
         >
-          <div className="grid w-full gap-6 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-8 lg:min-h-[420px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-6 lg:gap-y-10 lg:py-3 lg:ps-16 lg:pr-12 xl:ps-24">
-            <div className="order-1 text-center lg:col-start-1 lg:row-start-1 lg:text-left">
-              <h1 className="text-balance text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-                Yuk kenali scam,
-                <span className="block">sebelum terjadi.</span>
+          <div className="grid w-full content-evenly gap-6 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-8 lg:min-h-[420px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-6 lg:gap-y-10 lg:py-3 lg:ps-16 lg:pr-12 xl:ps-24">
+            <div className="order-2 text-center lg:col-start-1 lg:row-start-1 lg:text-left">
+              <h1 className="text-balance text-[32px] font-bold leading-tight text-[#446685] sm:text-[36px] lg:text-[40px]">
+                <span className="cs-line"><span style={{ animationDelay: "0.1s" }}>Yuk kenali scam,</span></span>
+                <span className="cs-line"><span style={{ animationDelay: "0.24s" }}>sebelum terjadi.</span></span>
               </h1>
-              <p className="mx-auto mt-3 max-w-xl text-[13px] leading-relaxed text-[#3F4E5E] sm:text-[14px] lg:mx-0 lg:text-[15px]">
+              <p style={{ animationDelay: "0.5s" }} className="cs-enter mx-auto mt-3 max-w-xl text-[13px] leading-relaxed text-[#3F4E5E] sm:text-[14px] lg:mx-0 lg:text-[15px]">
                 Pelajari cara penipuan bekerja, tanda-tanda yang perlu
                 diperhatikan, dan langkah sederhana untuk melindungi diri.
               </p>
             </div>
 
-            <div className="relative order-2 mx-auto w-fit lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
+            <div className="cs-robot-in relative order-1 mx-auto w-fit lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
               <div
                 aria-hidden
                 className="absolute inset-x-6 bottom-4 top-10 -z-10 rounded-full bg-[#ADCEFF]/40 blur-2xl"
@@ -252,25 +254,25 @@ export default function Education() {
                 alt="Maskot CegahScam sedang membaca buku"
                 motion="float"
                 interactive
-                className="w-48 object-contain sm:w-56 lg:h-[clamp(280px,50vh,440px)] lg:w-auto"
+                className="w-72 object-contain sm:w-72 lg:h-[clamp(280px,50vh,440px)] lg:w-auto"
               />
               <ul
                 aria-label="Contoh modus yang dibahas"
                 className="pointer-events-none hidden text-[11px] min-[420px]:block font-semibold text-[#446685] sm:text-[12px]"
               >
-                <li className="absolute -left-10 top-[12%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-16">
+                <li style={{ animationDelay: "1s" }} className="cs-card-in absolute -left-10 top-[12%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-16">
                   <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#47a8e4]" />Panggilan tak dikenal
                 </li>
-                <li className="absolute -right-8 top-[38%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-right-14">
+                <li style={{ animationDelay: "1.2s" }} className="cs-card-in absolute -right-8 top-[38%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-right-14">
                   <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#F59E0B]" />Peringatan palsu
                 </li>
-                <li className="absolute -left-6 bottom-[14%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-12">
+                <li style={{ animationDelay: "1.4s" }} className="cs-card-in absolute -left-6 bottom-[14%] rounded-full bg-white px-3 py-1.5 shadow-md shadow-[#8FA9C4]/30 sm:-left-12">
                   <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#EF4444]" />Data dicuri
                 </li>
               </ul>
             </div>
 
-            <div className="order-3 flex flex-col gap-3 sm:flex-row sm:justify-center lg:col-start-1 lg:row-start-2 lg:justify-start">
+            <div style={{ animationDelay: "0.65s" }} className="cs-enter order-3 flex flex-col gap-3 sm:flex-row sm:justify-center lg:col-start-1 lg:row-start-2 lg:justify-start">
               <a
                 href="#modus"
                 className="rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:text-base"
@@ -288,7 +290,7 @@ export default function Education() {
         </section>
 
         <section id="modus" className="mt-20 scroll-mt-32 lg:mt-24">
-          <div className="mb-8 flex flex-col items-center gap-6 rounded-[30px] border border-white/70 bg-linear-to-br from-[#EAF6FD] to-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-10">
+          <div data-enter="up" className="mb-8 flex flex-col items-center gap-6 rounded-[30px] bg-white/50 p-5 shadow-sm sm:p-7 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-10">
             <Robot
               src={robotModus}
               alt="Maskot CegahScam memeriksa modus scam dengan kaca pembesar"
@@ -308,7 +310,7 @@ export default function Education() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {modus.map((item) => (
               <article
                 key={item.title}
@@ -326,7 +328,7 @@ export default function Education() {
         </section>
 
         <section id="pola" className="mt-20 scroll-mt-32 lg:mt-24">
-          <div className="mb-8 flex flex-col items-center gap-6 rounded-[30px] border border-white/70 bg-linear-to-br from-[#EAF6FD] to-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-10">
+          <div data-enter="up" className="mb-8 flex flex-col items-center gap-6 rounded-[30px] bg-white/50 p-5 shadow-sm sm:p-7 lg:mb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-10">
             <Robot
               src={robotChat}
               alt="Maskot CegahScam menunjukkan contoh pesan scam di ponsel"
@@ -372,7 +374,7 @@ export default function Education() {
               })}
             </div>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-[220px_1fr] sm:gap-8">
+            <div key={activeChat} className="cs-swap mt-6 grid gap-6 sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl shadow-lg sm:h-full">
                 <img
                   src={chatExamples[activeChat].image}
@@ -425,7 +427,7 @@ export default function Education() {
             description="Kenali istilah penting seputar penipuan digital agar kamu lebih waspada dan terlindungi."
           />
 
-          <div className="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm sm:p-7">
+          <div data-enter="up" className="rounded-3xl border border-white/70 bg-white/55 p-5 shadow-sm sm:p-7">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative w-full sm:max-w-sm">
                 <svg
@@ -484,7 +486,7 @@ export default function Education() {
         </section>
 
         <section id="penutup" className="mt-20 lg:mt-24">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#47a8e4] px-6 py-10 text-white shadow-xl sm:px-10 lg:px-14 lg:py-14">
+          <div data-enter="up" className="relative overflow-hidden rounded-[28px] bg-[#47a8e4] px-6 py-10 text-white shadow-xl sm:px-10 lg:px-14 lg:py-14">
             <Robot
               src={eduRobot}
               alt="Maskot CegahScam"

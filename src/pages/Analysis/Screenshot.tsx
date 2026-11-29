@@ -145,7 +145,7 @@ export default function Screenshot() {
         </div>
       </div>
 
-      <div id="body-input" className="reveal form-card">
+      <div id="body-input" className="animate-fade-in form-card">
         <div id="title" className="form-title">
           <h1>Silahkan isi pertanyaan berikut</h1>
         </div>

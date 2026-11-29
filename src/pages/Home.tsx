@@ -3,133 +3,101 @@ import { useState } from "react";
 
 import body1 from "../assets/Robots/robot-toa.webp";
 import body2 from "../assets/Robots/robot-kedip.webp";
-import heroIcon from "../assets/Robots/robot-jempol.webp";
-import whyRobot from "../assets/Robots/robot-perisai.webp";
-import cursor from "../assets/Icon/Cursor.svg";
-import files from "../assets/Icon/Files.svg";
-import handHeart from "../assets/Icon/HandHeart.svg";
 import Robot from "../components/Robot";
+import rMikir from "../assets/Robots/robot-mikir.webp";
+import rHp from "../assets/Robots/robot-hp.webp";
+import rLaptop from "../assets/Robots/robot-laptop.webp";
+import rTelepon from "../assets/Robots/robot-telepon.webp";
+import HomeHero from "../components/HomeHero";
+import RiskPreview from "../components/RiskPreview";
+import useEnterOnView from "../hooks/useEnterOnView";
+
+const REPORT_STEPS = [
+  { title: "Pilih kasus", body: "Penipuan keuangan atau kebocoran data pribadi." },
+  { title: "Penanganan", body: "Ikuti langkah darurat yang disusun sesuai kasusmu." },
+  { title: "Hasil laporan", body: "Kronologi dan draf laporan siap disalin atau diunduh PDF." },
+];
+
+const JOURNEY = [
+  { img: rMikir, title: "Curiga", body: "Dapat pesan aneh dari nomor yang nggak kamu kenal." },
+  { img: rHp, title: "Cek", body: "Tempel pesan, nomor, atau screenshot. Bagian yang janggal langsung ditandai." },
+  { img: rLaptop, title: "Tahu langkahnya", body: "Tiap hasil disertai apa yang perlu kamu lakukan sekarang." },
+  { img: rTelepon, title: "Lapor", body: "Draf laporan dan kontak resmi sudah disiapkan. Tinggal kirim." },
+];
+
+const FAQS: [string, string][] = [
+  ["Apa itu CegahScam?", "Platform yang membantu kamu mengenali, menganalisis, dan menangani risiko penipuan digital."],
+  ["Apakah CegahScam langsung melaporkan kasus saya?", "Tidak. CegahScam membantumu menyusun kronologi dan langkah penanganan, lalu kamu sendiri yang melapor ke instansi resmi yang disarankan."],
+  ["CegahScam bisa digunakan untuk kasus apa saja?", "Penipuan jual beli online, investasi bodong, pinjaman ilegal, pembocoran data pribadi, pembajakan akun, sampai penipuan lewat telepon dan chat."],
+  ["Apa saja yang bisa dianalisis?", "Nomor telepon, pesan chat, tautan mencurigakan, serta tangkapan layar percakapan atau bukti transfer."],
+  ["Kapan saya harus menggunakan Darurat?", "Kalau kamu sudah mengalami kerugian atau data pribadimu bocor, supaya langkah penanganan bisa segera dilakukan."],
+];
 
 export default function Home() {
-  const [openFAQ, setOpenFAQ] = useState("FAQ1");
+  const [openFAQ, setOpenFAQ] = useState(0);
+  useEnterOnView();
 
   return (
-    <div className="flex w-full flex-col items-center gap-14 px-4 pb-20 pt-24 sm:gap-20 lg:pt-28">
-      <div
-        id="Hero-section"
-        className="reveal relative flex w-full max-w-[1160px] items-center justify-center lg:min-h-[calc(100dvh-10rem)]"
-      >
-        <div className="grid w-full gap-6 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-8 lg:min-h-[420px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-0 lg:gap-y-14 lg:px-5 lg:py-3 lg:ps-16 lg:pr-10 xl:ps-28">
-          <div className="order-1 text-center lg:col-start-1 lg:row-start-1 lg:text-left">
-            <div className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-              <p>Mau Mencegah?</p>
-              <p>Lagi Curiga?</p>
-              <p>Atau Sudah Kena?</p>
-            </div>
-            <p className="mt-2 text-[12px] text-[#3F4E5E] sm:text-[14px] lg:text-[15px]">
-              Dari rasa ragu sampai tahu harus berbuat apa
-            </p>
-          </div>
+    <div className="flex w-full flex-col items-center gap-14 overflow-x-clip px-5 pb-20 pt-24 sm:gap-20 lg:pt-28">
+      <HomeHero />
 
-          <Robot
-            src={heroIcon}
-            alt="Ilustrasi CegahScam"
-            motion="float"
-            interactive
-            className="order-2 mx-auto w-45 object-contain sm:w-52 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[clamp(300px,55vh,500px)] lg:w-auto lg:justify-self-end"
-          />
+      <section id="preview-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+        <RiskPreview />
+      </section>
 
-          <div className="order-3 grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-row sm:justify-center lg:col-start-1 lg:row-start-2 lg:justify-start">
-            <Link
-              to="/analysis"
-              className="rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:text-base"
-            >
-              Analisis
-            </Link>
-            <Link
-              to="/education"
-              className="rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:text-base"
-            >
-              Edukasi
-            </Link>
-            <Link
-              to="/emergency"
-              className="col-span-2 w-[calc(50%_-_0.375rem)] justify-self-center rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl sm:order-first sm:w-auto sm:text-base"
-            >
-              Darurat
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div
+      <section
         id="body1-section"
-        className="reveal w-full max-w-6xl lg:min-h-120"
+        className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center"
       >
-        <div className="flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-16">
-          <div className="contents lg:flex lg:flex-col lg:items-start lg:gap-10">
-            <div className="order-1 text-center lg:order-none lg:text-left">
-              <h1 className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-                Apakah kamu<br></br>terkena penipuan?
-              </h1>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+          <div data-enter="up" className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:gap-6 lg:text-left">
+            <Robot
+              src={body1}
+              alt="Maskot CegahScam memegang toa"
+              motion="sway"
+              interactive
+              className="w-52 shrink-0 object-contain sm:w-64 lg:w-64"
+            />
+            <div className="mt-4 lg:mt-0">
+              <h2 className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[38px]">
+                Apakah kamu terkena penipuan?
+              </h2>
               <p className="mt-2 text-[14px] text-[#3F4E5E] sm:text-[15px]">
-                Kamu bisa langsung laporkan<br></br>ke pihak berwajib
+                Kami pandu sampai laporanmu siap dikirim ke pihak berwajib.
               </p>
+              <Link
+                to="/emergency"
+                className="mt-6 inline-block rounded-2xl bg-[#2b86c4] px-7 py-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl"
+              >
+                Laporkan
+              </Link>
             </div>
-            <Link
-              to="/emergency"
-              className="order-3 w-45 rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-center font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl lg:order-none lg:w-auto"
-            >
-              Laporkan
-            </Link>
           </div>
-          <Robot
-            src={body1}
-            alt="Ilustrasi penipuan"
-            motion="sway"
-            interactive
-            className="order-2 w-45 object-contain sm:w-[340px] lg:order-first"
-          />
-        </div>
-      </div>
 
-      <div
-        id="body2-section"
-        className="reveal w-full max-w-6xl lg:min-h-120"
-      >
-        <div className="flex flex-col items-center justify-center gap-8 sm:gap-12">
-          <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-            Langkah Pelaporan
-          </h1>
-          <div className="grid w-full gap-4 sm:grid-cols-3 sm:gap-6 lg:gap-10">
-            <div className="flex w-full flex-col items-center gap-3 rounded-[25px] bg-[#47a8e4] py-5 shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-              <p className="mx-auto flex h-7 w-7 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#2b86c4]">
-                1
-              </p>
-              <img src={cursor} alt="" className="h-10 w-10" />
-              <p className="font-bold text-white">Pilih Kasus</p>
-            </div>
-            <div className="flex w-full flex-col items-center gap-3 rounded-[25px] bg-[#47a8e4] py-5 shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-              <p className="mx-auto flex h-7 w-7 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#2b86c4]">
-                2
-              </p>
-              <img src={handHeart} alt="" className="h-10 w-10" />
-              <p className="font-bold text-white">Penanganan</p>
-            </div>
-            <div className="flex w-full flex-col items-center gap-3 rounded-[25px] bg-[#47a8e4] py-5 shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-              <p className="mx-auto flex h-7 w-7 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#2b86c4]">
-                3
-              </p>
-              <img src={files} alt="" className="h-10 w-10" />
-              <p className="font-bold text-white">Hasil Laporan</p>
-            </div>
-          </div>
+          <ol data-stagger className="mx-auto flex w-full max-w-md flex-col rounded-[28px] bg-white px-6 py-7 shadow-md sm:px-8">
+            {REPORT_STEPS.map((step, i) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="flex flex-col items-center">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2b86c4] font-bold text-white shadow-md">
+                    {i + 1}
+                  </span>
+                  {i < REPORT_STEPS.length - 1 && (
+                    <span aria-hidden className="w-0 flex-1 border-l-2 border-dashed border-[#85B6FF]" />
+                  )}
+                </span>
+                <span className={i < REPORT_STEPS.length - 1 ? "pb-8" : ""}>
+                  <span className="block pt-1.5 text-[17px] font-bold text-[#26384A]">{step.title}</span>
+                  <span className="mt-1 block text-[14px] leading-relaxed text-[#3F4E5E]">{step.body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
+      </section>
 
       <div
         id="body3-section"
-        className="reveal w-full max-w-6xl lg:min-h-120"
+        className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center"
       >
         <div className="flex flex-col gap-8 lg:gap-10">
           <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px] lg:mb-12">
@@ -142,7 +110,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:left-0 md:top-0 md:w-60">
+            <div data-enter="left" className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:left-0 md:top-0 md:w-60">
               <div className="flex h-16 items-center justify-center rounded-[25px] bg-[#2b86c4] text-[22px] font-bold text-white shadow-sm sm:h-20 sm:text-[25px]">
                 PERIKSA
               </div>
@@ -172,7 +140,7 @@ export default function Home() {
               />
             </div>
 
-            <div className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:right-0 md:top-[210px] md:w-60">
+            <div data-enter="right" className="relative z-20 flex w-full max-w-[280px] flex-col gap-3 md:absolute md:right-0 md:top-[210px] md:w-60">
               <div className="flex h-16 items-center justify-center rounded-[25px] bg-[#2b86c4] text-[22px] font-bold text-white shadow-sm sm:h-20 sm:text-[25px]">
                 BELAJAR
               </div>
@@ -195,278 +163,90 @@ export default function Home() {
         </div>
       </div>
 
-      <div
-        id="why-section"
-        className="reveal w-full max-w-6xl"
-      >
-        <div className="relative rounded-[32px] bg-white/50 bg-[radial-gradient(circle_at_100%_0%,rgba(173,206,255,0.4),transparent_42%),radial-gradient(circle_at_0%_100%,rgba(71,168,228,0.12),transparent_42%)] px-5 py-10 shadow-md sm:rounded-[44px] sm:px-8 sm:py-12 lg:px-12">
-
-          <div className="relative flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-center lg:gap-12 lg:text-left">
-            <div className="relative flex shrink-0 flex-col items-center">
-              <div
-                aria-hidden
-                className="absolute bottom-6 left-1/2 h-24 w-32 -translate-x-1/2 rounded-full bg-[#ADCEFF]/50 blur-2xl"
-              />
-              <Robot
-                src={whyRobot}
-                alt="Maskot CegahScam"
-                motion="bob"
-                interactive
-                className="relative h-36 w-auto object-contain drop-shadow-[0_16px_24px_rgba(82,120,154,0.22)] sm:h-44 lg:h-48"
-              />
-              <div className="relative -mt-2 rounded-2xl bg-white px-3 py-1.5 text-center text-[11px] font-semibold text-[#52789A] shadow-md shadow-[#8FA9C4]/30 sm:text-[12px]">
-                <span
-                  aria-hidden
-                  className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-white"
-                />
-                Aku temani sampai lapor!
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center gap-3 lg:items-start">
-              <h1 className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-                Kenapa CegahScam?
-              </h1>
-              <p className="mx-auto max-w-xl text-[13px] leading-relaxed text-[#3F4E5E] sm:text-base lg:mx-0">
-                Kami tidak berhenti di peringatan. Kami bantu sampai laporanmu
-                siap dikirim.
-              </p>
-            </div>
-          </div>
-
-          <div className="relative mt-8 grid w-full gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="flex flex-col gap-3 rounded-[25px] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF2FA] text-[#1A56DB]">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
-              <p className="text-[15px] font-bold text-[#26384A] sm:text-base">
-                Satu alur, dari curiga sampai lapor
-              </p>
-              <p className="text-[13px] leading-relaxed text-[#3F4E5E] sm:text-sm">
-                Periksa bukti, pahami risikonya, lalu ikuti langkah penanganan
-                yang sudah disusun sesuai kasusmu.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-[25px] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF2FA] text-[#1A56DB]">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
-                  <path d="M14 3v5h5" />
-                  <path d="M9 13h6M9 17h6" />
-                </svg>
-              </span>
-              <p className="text-[15px] font-bold text-[#26384A] sm:text-base">
-                Laporan siap, tinggal salin
-              </p>
-              <p className="text-[13px] leading-relaxed text-[#3F4E5E] sm:text-sm">
-                Kronologi dan draf laporan tersusun rapi. Salin, unduh PDF, atau
-                teruskan langsung ke pihak berwenang.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-[25px] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF2FA] text-[#1A56DB]">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 6h11M9 12h11M9 18h11" />
-                  <path d="m3 6 1.5 1.5L7 5" />
-                  <path d="m3 12 1.5 1.5L7 11" />
-                  <path d="m3 18 1.5 1.5L7 17" />
-                </svg>
-              </span>
-              <p className="text-[15px] font-bold text-[#26384A] sm:text-base">
-                Bukan sekadar peringatan
-              </p>
-              <p className="text-[13px] leading-relaxed text-[#3F4E5E] sm:text-sm">
-                Setiap hasil analisis dilengkapi langkah penanganan dan kontak
-                resmi, bukan cuma label bahaya.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-[25px] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EAF2FA] text-[#1A56DB]">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="5" y="10" width="14" height="10" rx="2" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                  <path d="M12 14v2" />
-                </svg>
-              </span>
-              <p className="text-[15px] font-bold text-[#26384A] sm:text-base">
-                Datamu, kendalimu
-              </p>
-              <p className="text-[13px] leading-relaxed text-[#3F4E5E] sm:text-sm">
-                Gambar dan bukti yang kamu kirim langsung dihapus setelah
-                dianalisis. Selebihnya kami jelaskan terbuka di Kebijakan
-                Privasi.
-              </p>
-            </div>
-          </div>
+      <section id="why-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+        <div className="text-center">
+          <h2 className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
+            Kenapa CegahScam?
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-[#3F4E5E] sm:text-base">
+            Satu tempat, dari pesan pertama yang bikin curiga sampai laporanmu
+            siap dikirim.
+          </p>
         </div>
-      </div>
+        <div className="mt-8 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:rounded-[44px] sm:px-8 sm:py-10 lg:px-12">
 
-      <div
-        id="body4-section"
-        className="reveal w-full max-w-6xl lg:min-h-120"
-      >
-        <div className="flex flex-col items-center justify-center gap-8 sm:gap-10">
-          <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-            Pertanyaan yang sering diajukan
-          </h1>
-          <div className="flex w-full flex-col items-center justify-center gap-5 lg:flex-row lg:items-start">
-            <div className="flex w-full max-w-[320px] flex-col">
-              <button
-                onClick={() => setOpenFAQ("FAQ1")}
-                className={`flex w-full flex-row rounded-t-[15px] bg-white px-5 py-3 text-left transition-colors duration-200 ${
-                  openFAQ === "FAQ1"
-                    ? "font-bold"
-                    : "rounded-[15px] font-normal"
-                }`}
-              >
-                <p className="pe-5 font-bold text-[#1A56DB]">
-                  {openFAQ === "FAQ1" ? "-" : "+"}
-                </p>
-                <span className="text-left font-semibold text-[#1A56DB]">Apa itu CegahScam?</span>
-              </button>
-              {openFAQ === "FAQ1" && (
-                <div className="w-full rounded-b-[15px] bg-white px-5 py-3 animate-fade-in">
-                  CegahScam adalah platform yang membantu kamu mengenali,
-                  menganalisis, dan menangani risiko penipuan digital.
-                </div>
-              )}
-
-              <button
-                onClick={() => setOpenFAQ("FAQ2")}
-                className={`mt-5 flex w-full flex-row rounded-t-[15px] bg-white px-5 py-3 text-left transition-colors duration-200 ${
-                  openFAQ === "FAQ2"
-                    ? "font-bold"
-                    : "rounded-[15px] font-normal"
-                }`}
-              >
-                <p className="pe-5 font-bold text-[#1A56DB]">
-                  {openFAQ === "FAQ2" ? "-" : "+"}
-                </p>
-                <span className="text-left font-semibold text-[#1A56DB]">
-                  Apakah CegahScam langsung melaporkan kasus saya?
-                </span>
-              </button>
-              {openFAQ === "FAQ2" && (
-                <div className="w-full rounded-b-[15px] bg-white px-5 py-3 animate-fade-in">
-                  Tidak. CegahScam membantumu menyusun kronologi dan langkah
-                  penanganan, lalu kamu sendiri yang melapor ke instansi resmi
-                  yang disarankan.
-                </div>
-              )}
-            </div>
-
-            <div className="flex w-full max-w-[320px] flex-col">
-              <button
-                onClick={() => setOpenFAQ("FAQ3")}
-                className={`flex w-full flex-row rounded-t-[15px] bg-white px-5 py-3 text-left transition-colors duration-200 ${
-                  openFAQ === "FAQ3"
-                    ? "font-bold"
-                    : "rounded-[15px] font-normal"
-                }`}
-              >
-                <p className="pe-5 font-bold text-[#1A56DB]">
-                  {openFAQ === "FAQ3" ? "-" : "+"}
-                </p>
-                <span className="text-left font-semibold text-[#1A56DB]">
-                  CegahScam bisa digunakan untuk kasus apa saja?
-                </span>
-              </button>
-              {openFAQ === "FAQ3" && (
-                <div className="w-full rounded-b-[15px] bg-white px-5 py-3 animate-fade-in">
-                  Penipuan jual beli online, investasi bodong, pinjaman ilegal,
-                  pembocoran data pribadi, pembajakan akun, sampai penipuan
-                  lewat telepon dan chat.
-                </div>
-              )}
-              <button
-                onClick={() => setOpenFAQ("FAQ4")}
-                className={`mt-5 flex w-full flex-row rounded-t-[15px] bg-white px-5 py-3 text-left transition-colors duration-200 ${
-                  openFAQ === "FAQ4"
-                    ? "font-bold"
-                    : "rounded-[15px] font-normal"
-                }`}
-              >
-                <p className="pe-5 font-bold text-[#1A56DB]">
-                  {openFAQ === "FAQ4" ? "-" : "+"}
-                </p>
-                <span className="text-left font-semibold text-[#1A56DB]">
-                  Apa saja yang bisa dianalisis?
-                </span>
-              </button>
-              {openFAQ === "FAQ4" && (
-                <div className="w-full rounded-b-[15px] bg-white px-5 py-3 animate-fade-in">
-                  Nomor telepon, pesan chat, tautan mencurigakan, serta
-                  tangkapan layar percakapan atau bukti transfer.
-                </div>
-              )}
-              <button
-                onClick={() => setOpenFAQ("FAQ5")}
-                className={`mt-5 flex w-full flex-row rounded-t-[15px] bg-white px-5 py-3 text-left transition-colors duration-200 ${
-                  openFAQ === "FAQ5"
-                    ? "font-bold"
-                    : "rounded-[15px] font-normal"
-                }`}
-              >
-                <p className="pe-5 font-bold text-[#1A56DB]">
-                  {openFAQ === "FAQ5" ? "-" : "+"}
-                </p>
-                <span className="text-left font-semibold text-[#1A56DB]">
-                  Kapan saya harus menggunakan Darurat?
-                </span>
-              </button>
-              {openFAQ === "FAQ5" && (
-                <div className="w-full rounded-b-[15px] bg-white px-5 py-3 animate-fade-in">
-                  Gunakan menu Darurat jika kamu sudah mengalami kerugian atau
-                  data pribadimu bocor, supaya langkah penanganan bisa segera
-                  dilakukan.
-                </div>
-              )}
-            </div>
-          </div>
+        <div className="relative mx-auto max-w-[720px] md:max-w-none">
+          <svg aria-hidden viewBox="0 0 100 140" preserveAspectRatio="none" className="absolute inset-x-0 top-0 hidden h-[140px] w-full text-[#85B6FF] md:block">
+            <path
+              d="M12.5 56 C 25 56, 25 136, 37.5 136 C 50 136, 50 56, 62.5 56 C 75 56, 75 136, 87.5 136"
+              fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 7" vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <ol className="relative md:grid md:grid-cols-4 md:gap-6">
+            {JOURNEY.map((step, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <li key={step.title} data-enter="up" className={flip ? "md:mt-20" : ""}>
+                  {i > 0 && (
+                    <svg aria-hidden viewBox="0 0 100 20" preserveAspectRatio="none" className="h-8 w-full text-[#85B6FF] md:hidden">
+                      <path
+                        d={flip ? "M13 0 C 13 12, 87 8, 87 20" : "M87 0 C 87 12, 13 8, 13 20"}
+                        fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 7" vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  )}
+                  <div className={`flex items-center gap-4 md:flex-col md:gap-3 md:text-center ${flip ? "flex-row-reverse text-right" : ""}`}>
+                    <span className="relative shrink-0">
+                      <span aria-hidden className="absolute inset-x-3 -bottom-1 h-3 rounded-[50%] bg-[#446685]/15 blur-[3px]" />
+                      <img
+                        src={step.img}
+                        alt=""
+                        aria-hidden
+                        className="relative h-24 w-24 object-contain transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 md:h-28 md:w-28"
+                      />
+                    </span>
+                    <span className="max-w-xs">
+                      <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Langkah {i + 1}</span>
+                      <span className="mt-0.5 block text-[18px] font-bold text-[#26384A] md:text-[20px]">{step.title}</span>
+                      <span className="mt-1 block text-[14px] leading-relaxed text-[#3F4E5E]">{step.body}</span>
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      </div>
+        </div>
+      </section>
+
+      <section id="body4-section" className="reveal w-full max-w-3xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+        <h2 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
+          Pertanyaan yang sering diajukan
+        </h2>
+        <ul data-stagger className="mt-8 flex flex-col gap-3">
+          {FAQS.map(([q, a], i) => {
+            const open = openFAQ === i;
+            return (
+              <li key={q} className="rounded-[15px] bg-white">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setOpenFAQ(open ? -1 : i)}
+                  className="flex w-full gap-4 px-5 py-3.5 text-left"
+                >
+                  <span aria-hidden className="w-3 font-bold text-[#1A56DB]">{open ? "−" : "+"}</span>
+                  <span className="font-semibold text-[#1A56DB]">{q}</span>
+                </button>
+                <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                  <p className="overflow-hidden pl-12 pr-5 text-[14px] leading-relaxed text-[#3F4E5E]">
+                    <span className="block pb-4">{a}</span>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }
