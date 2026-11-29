@@ -11,7 +11,15 @@ import robotModus from "../assets/Robots/robot-detektif.webp";
 import robotChat from "../assets/Robots/robot-hp.webp";
 import robotKamus from "../assets/Robots/robot-perisai.webp";
 import robotBingung from "../assets/Robots/robot-mikir.webp";
-import robotKuis from "../assets/Robots/robot-kaget.webp";
+import rToa from "../assets/Robots/robot-toa.webp";
+import rChat from "../assets/Robots/robot-chat.webp";
+import rLaptop from "../assets/Robots/robot-laptop.webp";
+import rTelepon from "../assets/Robots/robot-telepon.webp";
+import rGembok from "../assets/Robots/robot-gembok.webp";
+import rScreenshot from "../assets/Robots/robot-screenshot.webp";
+import rBendera from "../assets/Robots/robot-bendera.webp";
+import ChapterQuiz from "../components/ChapterQuiz";
+import type { QuizQuestion } from "../components/ChapterQuiz";
 import Robot from "../components/Robot";
 import useEnterOnView from "../hooks/useEnterOnView";
 
@@ -198,10 +206,110 @@ const chatExamples = [
   },
 ];
 
+// Soal tiap bab diambil dari isi bacaan bab itu sendiri.
+const quizBab1: QuizQuestion[] = [
+  {
+    robot: rToa,
+    from: "Akun promo",
+    prompt: "Promo cuma berlaku 10 menit lagi! Transfer sekarang atau kesempatanmu hangus.",
+    options: ["Urgency", "Fake Investment", "Phishing"],
+    answer: 0,
+    why: "Urgency. Pelaku bikin situasi mendesak supaya kamu nggak sempat mikir atau cek dulu.",
+  },
+  {
+    robot: rChat,
+    from: "Admin Official Store",
+    prompt: "Halo Kak, pesanan Anda bermasalah. Mohon konfirmasi data kartu lewat DM ini ya.",
+    options: ["Threat", "Fake Customer Service", "Fake Investment"],
+    answer: 1,
+    why: "Fake Customer Service. Pelaku nyamar jadi CS biar kamu mau kasih data atau ikuti instruksinya.",
+  },
+  {
+    robot: rTelepon,
+    from: "Nomor tak dikenal",
+    prompt: "Kalau nggak transfer hari ini, foto-foto pribadimu kami sebar.",
+    options: ["Threat", "Urgency", "Impersonation"],
+    answer: 0,
+    why: "Threat. Pelaku pakai rasa takut dan ancaman supaya kamu nurut.",
+  },
+  {
+    robot: rLaptop,
+    from: "Grup investasi",
+    prompt: "Setor 1 juta, minggu depan balik 3 juta. Dijamin tanpa risiko!",
+    options: ["Phishing", "Fake Investment", "Fake Customer Service"],
+    answer: 1,
+    why: "Fake Investment. Untung besar, cepat, dan \"tanpa risiko\" itu tanda investasi bodong.",
+  },
+];
+
+const quizBab2: QuizQuestion[] = [
+  {
+    robot: rChat,
+    from: "+62 857-xxxx",
+    prompt: "Selamat! Kamu dapat hadiah Rp2 juta. Klik link ini lalu isi OTP buat klaim.",
+    options: ["Klik link, isi data", "Cek lewat aplikasi resmi", "Balas minta bukti"],
+    answer: 1,
+    why: "Hadiah palsu. Cek promo lewat aplikasi resmi, dan OTP nggak pernah diminta siapa pun.",
+  },
+  {
+    robot: rBendera,
+    prompt: "Dari dua alamat ini, mana yang patut kamu curigai?",
+    options: ["tokopedia.com", "t0koped1a.com"],
+    answer: 1,
+    why: "Domain tiruan pakai angka 0 dan 1 buat ganti huruf o dan i. Selalu baca alamatnya pelan-pelan.",
+  },
+  {
+    robot: rTelepon,
+    from: "Bank (nomor pribadi)",
+    prompt: "Ada aktivitas mencurigakan di rekening Anda. Segera kirim nomor kartu, PIN, dan OTP.",
+    options: ["Kirim biar aman", "Hubungi call center resmi", "Tanya nama petugasnya"],
+    answer: 1,
+    why: "Bank palsu. Hubungi call center dari nomor di aplikasi resmi, jangan balas pesannya.",
+  },
+  {
+    robot: rScreenshot,
+    from: "Kurir Ekspres",
+    prompt: "Paket gagal dikirim. Bayar biaya admin di cek-paket.sh0pee-expres.com",
+    options: ["Di link dari kurir", "Di aplikasi belanja", "Lewat transfer ke kurir"],
+    answer: 1,
+    why: "Kurir palsu. Biaya kirim ulang yang sah selalu muncul di aplikasi belanja.",
+  },
+];
+
+const quizBab3: QuizQuestion[] = [
+  {
+    robot: rTelepon,
+    prompt: "Penipuan lewat panggilan suara, pelakunya ngaku pihak resmi. Istilahnya?",
+    options: ["Smishing", "Vishing", "Spoofing"],
+    answer: 1,
+    why: "Vishing = voice phishing. Kalau lewat SMS namanya smishing.",
+  },
+  {
+    robot: rGembok,
+    prompt: "Login butuh password plus kode dari aplikasi authenticator. Ini namanya?",
+    options: ["Two-Factor Authentication", "Zero-Day", "Password Manager"],
+    answer: 0,
+    why: "2FA, lapisan keamanan kedua. Akunmu tetap aman walau password bocor.",
+  },
+  {
+    robot: rLaptop,
+    prompt: "File di laptop tiba-tiba terkunci, lalu muncul permintaan tebusan. Ini ulah…",
+    options: ["Ransomware", "Deepfake", "Doxing"],
+    answer: 0,
+    why: "Ransomware, malware yang mengunci file lalu minta tebusan.",
+  },
+  {
+    robot: rScreenshot,
+    prompt: "Video \"bos\" minta transfer, padahal wajah dan suaranya buatan AI. Istilahnya?",
+    options: ["Spoofing", "Data Breach", "Deepfake"],
+    answer: 2,
+    why: "Deepfake, konten tiruan buatan AI. Konfirmasi lewat jalur lain sebelum percaya.",
+  },
+];
+
 export default function Education() {
   const [query, setQuery] = useState("");
   const [activeChat, setActiveChat] = useState(0);
-  const [quizPick, setQuizPick] = useState<"asli" | "scam" | null>(null);
   useEnterOnView();
 
   const keyword = query.trim().toLowerCase();
@@ -328,47 +436,7 @@ export default function Education() {
             ))}
           </div>
 
-          <div data-enter="up" className="mt-8 flex flex-col items-center gap-5 rounded-[28px] bg-white/70 p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6 lg:mt-10 lg:px-10">
-            <img src={robotKuis} alt="" aria-hidden className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32" />
-            <div className="w-full text-center sm:text-left">
-              <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Coba tebak</span>
-              <p className="mt-1 text-[15px] font-semibold leading-snug text-[#26384A] sm:text-[17px]">
-                “Halo, saya CS bank. Mohon kirim kode OTP yang barusan masuk untuk verifikasi akun.”
-              </p>
-              {quizPick === null ? (
-                <div className="mt-4 flex justify-center gap-2 sm:justify-start">
-                  <button
-                    type="button"
-                    onClick={() => setQuizPick("asli")}
-                    className="min-w-[110px] rounded-2xl bg-white px-5 py-2.5 text-sm font-semibold text-[#2b86c4] shadow-md transition hover:-translate-y-0.5 hover:bg-[#EAF6FD]"
-                  >
-                    Asli
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuizPick("scam")}
-                    className="min-w-[110px] rounded-2xl bg-white px-5 py-2.5 text-sm font-semibold text-[#C2410C] shadow-md transition hover:-translate-y-0.5 hover:bg-[#FFF3E0]"
-                  >
-                    Penipuan
-                  </button>
-                </div>
-              ) : (
-                <p role="status" className="cs-swap mt-4 text-[14px] leading-relaxed text-[#3F4E5E]">
-                  <span className={`font-bold ${quizPick === "scam" ? "text-[#15803D]" : "text-[#C2410C]"}`}>
-                    {quizPick === "scam" ? "Tepat! " : "Hampir kena! "}
-                  </span>
-                  Ini modus <b>Fake Customer Service</b>. Bank nggak pernah minta OTP, lewat chat atau telepon sekalipun.{" "}
-                  <button
-                    type="button"
-                    onClick={() => setQuizPick(null)}
-                    className="font-semibold text-[#2b86c4] underline underline-offset-2 hover:text-[#47a8e4]"
-                  >
-                    Ulangi
-                  </button>
-                </p>
-              )}
-            </div>
-          </div>
+          <ChapterQuiz title="Kuis Bab 1 · Modus apa ini?" questions={quizBab1} />
         </section>
 
         <section id="pola" className="mt-20 scroll-mt-32 lg:mt-24">
@@ -465,6 +533,7 @@ export default function Education() {
               </div>
             </div>
           </div>
+          <ChapterQuiz title="Kuis Bab 2 · Kamu harus gimana?" questions={quizBab2} />
         </section>
 
         <section id="glosarium" className="mt-20 scroll-mt-32 lg:mt-24">
@@ -548,6 +617,7 @@ export default function Education() {
               </div>
             )}
           </div>
+          <ChapterQuiz title="Kuis Bab 3 · Tebak istilahnya" questions={quizBab3} />
         </section>
 
         <section id="penutup" className="mt-20 lg:mt-24">
