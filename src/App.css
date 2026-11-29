@@ -87,19 +87,19 @@
   }
 
   .form-title {
-    @apply mb-8 mt-2 text-center text-[21px] font-bold leading-snug text-black sm:mb-10 sm:mt-4 sm:text-[25px];
+    @apply mb-10 mt-2 text-center text-[21px] font-bold leading-snug text-black sm:mb-14 sm:mt-4 sm:text-[25px];
   }
 
   .form-body {
-    @apply mx-auto flex w-full max-w-[720px] flex-col gap-8 pb-2 text-[#26384A];
+    @apply mx-auto flex w-full max-w-[720px] flex-col gap-10 pb-2 text-[#26384A];
   }
 
   .form-fieldset {
-    @apply flex flex-col gap-4;
+    @apply flex flex-col gap-5;
   }
 
   .form-legend {
-    @apply flex items-start gap-2.5 font-semibold leading-6 text-[#26384A];
+    @apply mb-4 flex items-start gap-2.5 font-semibold leading-6 text-[#26384A];
   }
 
   .form-badge {
@@ -111,15 +111,15 @@
   }
 
   .form-choices {
-    @apply grid grid-cols-2 gap-2 sm:grid-cols-4;
+    @apply flex flex-wrap gap-x-6 gap-y-1;
   }
 
   .form-choices-list {
-    @apply grid gap-2 sm:grid-cols-2;
+    @apply flex flex-col gap-1;
   }
 
   .form-choice {
-    @apply flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#C9D7E3] bg-white/70 px-3.5 py-2.5 text-sm leading-snug text-[#3F4E5E] transition-colors duration-150 hover:border-[#8FB0CC] hover:bg-white has-[:checked]:border-[#52789A] has-[:checked]:bg-[#EAF2F9] has-[:checked]:font-semibold has-[:checked]:text-[#26384A] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#A5C6FF];
+    @apply flex items-center gap-2.5 rounded-lg py-1 text-sm leading-snug text-[#3F4E5E] transition hover:text-[#26384A];
   }
 
   .form-choice input {
@@ -409,4 +409,12 @@
   .cs-robot-in { animation: cs-robot-wow 1.25s cubic-bezier(0.25, 0.9, 0.3, 1) 0.25s both; transform-origin: 50% 100%; }
   .cs-ring { animation: cs-ring 1.1s ease-out 0.95s both; }
   .cs-ring-2 { animation-delay: 1.15s; }
+}
+
+@keyframes cs-highlight { from { transform: scaleX(0) rotate(-1deg); } to { transform: scaleX(1) rotate(-1deg); } }
+
+.cs-highlight { transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-highlight { animation: cs-highlight 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.7s both; }
 }

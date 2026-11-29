@@ -12,7 +12,7 @@ export default function DraftRestoredNotice({
   return (
     <div
       role="status"
-      className="mb-4 flex flex-col gap-2.5 rounded-xl border border-[#D9E6F2] bg-[#F4F8FC] px-4 py-3 text-[12.5px] text-[#4A6076] sm:flex-row sm:items-center sm:justify-between"
+      className="mx-auto mb-10 flex w-full max-w-[720px] flex-col gap-2.5 rounded-xl border border-[#D9E6F2] bg-[#F4F8FC] px-4 py-3 text-[12.5px] text-[#4A6076] sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex items-start gap-2.5">
         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E2EEF9] text-[#2E5A88]">
