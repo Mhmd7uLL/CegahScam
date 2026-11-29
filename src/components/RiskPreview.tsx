@@ -63,16 +63,16 @@ export default function RiskPreview() {
         Tempel pesannya, kami tandai bagian yang bahaya
       </h2>
 
-      <div className="relative my-4 lg:my-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
+      <div className="relative my-4 -translate-x-6 lg:my-0 lg:translate-x-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:ml-16 lg:mt-0 lg:justify-self-start">
         <img
           src={kaget}
           alt=""
           aria-hidden
-          className={`absolute -right-[72px] bottom-0 z-0 w-32 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
+          className={`absolute -right-[min(92px,calc(50vw-78px))] bottom-2 z-0 w-36 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
             flagged ? "translate-x-0 rotate-6 opacity-100 lg:-rotate-6" : "-translate-x-12 opacity-0 lg:translate-x-16"
           }`}
         />
-        <div className="relative z-10 w-[200px] sm:w-[260px]">
+        <div className="relative z-10 w-[190px] sm:w-[260px]">
           <RiskGauge value={scored ? SAMPLE_SCORE : 0} size={260} colors={["#FBD38D", "#F59E0B"]} />
         </div>
       </div>
