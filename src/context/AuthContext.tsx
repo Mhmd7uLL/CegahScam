@@ -13,6 +13,29 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const photoKey = (username: string) =>
+  `cegahscam:photo:${username.trim().toLowerCase()}`;
+
+function readPhoto(username: string | null) {
+  if (!username) return null;
+  try {
+    return localStorage.getItem(photoKey(username));
+  } catch {
+    return null;
+  }
+}
+
+// Isian form darurat bisa berisi data sensitif; jangan sampai terbaca akun lain.
+function clearDrafts() {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith("cegahscam:draft:"))
+      .forEach((key) => localStorage.removeItem(key));
+  } catch {
+    return;
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [IsLoggedIn, setIsLoggedIn] = useState(() => {
     return localStorage.getItem("IsLoggedIn") === "true";
@@ -27,7 +50,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [photo, setPhotoState] = useState<string | null>(() => {
-    return localStorage.getItem("avatarPhoto");
+    localStorage.removeItem("avatarPhoto");
+    return readPhoto(localStorage.getItem("username"));
   });
 
   const login = (username: string) => {
@@ -36,14 +60,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     setIsLoggedIn(true);
     setUsername(username);
+    setPhotoState(readPhoto(username));
   };
 
   const logout = () => {
     localStorage.removeItem("IsLoggedIn");
     localStorage.removeItem("username");
+    clearDrafts();
 
     setIsLoggedIn(false);
     setUsername(null);
+    setPhotoState(null);
   };
 
   const setAvatar = (id: string) => {
@@ -54,8 +81,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const setPhoto = (dataUrl: string | null) => {
     try {
-      if (dataUrl) localStorage.setItem("avatarPhoto", dataUrl);
-      else localStorage.removeItem("avatarPhoto");
+      if (username) {
+        if (dataUrl) localStorage.setItem(photoKey(username), dataUrl);
+        else localStorage.removeItem(photoKey(username));
+      }
     } catch {
       // Penyimpanan penuh: foto tetap tampil sampai halaman dimuat ulang.
     }
