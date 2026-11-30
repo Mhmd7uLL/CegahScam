@@ -296,9 +296,9 @@ export default function Home() {
         <div
           ref={faqRef}
           data-faq
-          className="mt-6 grid items-end gap-2 lg:mt-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8"
+          className="mt-8 grid items-end gap-2 lg:mt-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8"
         >
-          <div className="cs-faq-bot relative z-10 mx-auto -mb-6 w-40 sm:w-48 lg:mb-0 lg:w-full">
+          <div className="cs-faq-bot relative z-10 hidden w-full lg:block">
             <div key={asked} className={asked > 0 ? "cs-faq-hop" : ""}>
               <Robot
                 src={rChat}
@@ -350,17 +350,23 @@ export default function Home() {
             </div>
 
             <div className="border-t border-[#E3ECF5] px-4 py-5 sm:px-7">
-              <p className="text-[13px] font-semibold text-[#5E83A5]">Pilih pertanyaan</p>
-              <ul data-stagger className="mt-3 flex flex-wrap gap-2">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-[13px] font-semibold text-[#5E83A5]">Pilih pertanyaan</p>
+                <p className="text-[12px] text-[#8FA9C4] lg:hidden">Geser untuk lainnya</p>
+              </div>
+              <ul
+                data-stagger
+                className="no-scrollbar -mx-4 mt-3 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:-mx-7 sm:px-7 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
+              >
                 {FAQS.map(([q], i) => {
                   const active = openFAQ === i;
                   return (
-                    <li key={q}>
+                    <li key={q} className="shrink-0 snap-start lg:shrink">
                       <button
                         type="button"
                         aria-pressed={active}
                         onClick={() => askFAQ(i)}
-                        className={`rounded-[18px] rounded-br-md border px-3.5 py-2 text-left text-[13.5px] font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
+                        className={`whitespace-nowrap rounded-[18px] rounded-br-md border px-3.5 py-2 text-left text-[13.5px] font-semibold transition lg:whitespace-normal duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
                           active
                             ? "border-[#2b86c4] bg-[#2b86c4] text-white"
                             : "border-[#DCE6F2] bg-white text-[#1A56DB] hover:-translate-y-0.5 hover:border-[#85B6FF] hover:bg-[#F3F8FF]"
