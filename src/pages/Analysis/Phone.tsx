@@ -1,18 +1,19 @@
 import {useNavigate} from "react-router-dom";
 import AnalysisHook from "../../components/AnalysisHook";
 import BackLink from "../../components/BackLink";
-import DraftRestoredNotice from "../../components/DraftRestoredNotice";
 import { useEffect, useState } from "react";
 import { apiUrl } from "../../lib/api";
 import {
   clearDraft,
-  discardDraftAndReload,
-  draftHasContent,
-  getDraftSavedAt,
   readDraft,
   writeDraft,
 } from "../../lib/draft";
 import LoadingOverlay from "../../components/LoadingOverlay";
+import { toLocalPhone } from "../../lib/phone";
+import useQuotaGate from "../../hooks/useQuotaGate";
+import { errorMessage, readApiResponse } from "../../lib/apiResponse";
+
+import type { RiskCategory } from "../../lib/historyDummy";
 
 type PhoneDraft = {
   nomorTelp: string;
@@ -21,11 +22,10 @@ type PhoneDraft = {
 const DRAFT_KEY = "analysis-phone";
 
 export default function Phone() {
+  const { ensureQuota, recordQuota } = useQuotaGate("analysis");
 
   const [draft] = useState(() => readDraft<PhoneDraft>(DRAFT_KEY));
-  const [draftSavedAt] = useState(() => getDraftSavedAt(DRAFT_KEY));
-  const [restoredDraft] = useState(() => draftHasContent(draft));
-  const [nomorTelp, setNomorTelp] = useState(draft?.nomorTelp ?? "");
+  const [nomorTelp, setNomorTelp] = useState(toLocalPhone(draft?.nomorTelp ?? ""));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -41,6 +41,11 @@ export default function Phone() {
 
   async function submitForm(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (nomorTelp.length < 10) {
+      setError("Nomor telepon belum lengkap. Masukkan 10–15 digit, contoh: 081234567890.");
+      return;
+    }
+    if (!(await ensureQuota())) return;
     setLoading(true);
     setError("");
 
@@ -53,18 +58,25 @@ export default function Phone() {
         body: JSON.stringify({ nomorTelepon: nomorTelp })
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || "Terjadi kesalahan saat mengirim laporan.");
-      }
+      const data = await readApiResponse(res);
       clearDraft(DRAFT_KEY);
+      recordQuota({
+        type: "analysis",
+        item: {
+          typeLabel: "Nomor telepon",
+          input: nomorTelp,
+          riskCategory: (data as { risk_category?: RiskCategory }).risk_category ?? "Tidak Ada Indikasi",
+          riskScore: (data as { risk_score?: number }).risk_score ?? 0,
+          route: "/analysis/resultphone",
+          state: { result: data, subject: nomorTelp },
+        },
+      });
       navigate("/analysis/resultphone", { state: { result: data, subject: nomorTelp } });
-        console.log("Laporan berhasil dikirim:", data);
         }
           
     catch (error) {
       console.error("Terjadi kesalahan:", error);
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan saat mengirim laporan.");
+      setError(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -121,12 +133,6 @@ export default function Phone() {
         <div id="title" className="form-title">
           <h1>Masukkan nomor telepon yang ingin diperiksa</h1>
         </div>
-        {restoredDraft && (
-          <DraftRestoredNotice
-            savedAt={draftSavedAt}
-            onDiscard={() => discardDraftAndReload(DRAFT_KEY)}
-          />
-        )}
         <form className="form-body" onSubmit={submitForm}>
           <fieldset id="nomor-telepon" className="form-fieldset">
             <legend className="form-legend">
@@ -137,10 +143,10 @@ export default function Phone() {
               type="tel"
               inputMode="tel"
               name="nomorTelepon"
-              placeholder="Contoh: 0812 3456 7890"
+              placeholder="Contoh: 081234567890"
               className="form-input"
               value={nomorTelp}
-              onChange={(e) => setNomorTelp(e.target.value)}
+              onChange={(e) => setNomorTelp(toLocalPhone(e.target.value))}
             />
           </fieldset>
           {error && (

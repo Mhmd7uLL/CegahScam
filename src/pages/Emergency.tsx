@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { showLoginAlert } from "../utils/authAlert";
+import useQuotaGate from "../hooks/useQuotaGate";
+import QuotaNote from "../components/QuotaNote";
 
 import robot1 from "../assets/Robots/robot-kaget.webp";
 import robot2 from "../assets/Robots/robot-kartu.webp";
@@ -10,6 +12,7 @@ import EmergencyHook from "../components/EmergencyHook";
 export default function Emergency() {
   const { IsLoggedIn } = useAuth();
   const navigate = useNavigate();
+  const { ensureQuota } = useQuotaGate("emergency");
 
   const handleEmergency = async (path: string) => {
     if (!IsLoggedIn) {
@@ -22,6 +25,7 @@ export default function Emergency() {
       return;
     }
 
+    if (!(await ensureQuota())) return;
     navigate(path);
   };
 
@@ -32,6 +36,7 @@ export default function Emergency() {
         className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4"
       >
         <EmergencyHook />
+        <QuotaNote kind="emergency" />
         <div className="mx-auto my-4 flex w-full max-w-[800px] items-center justify-between gap-1.5 rounded-[18px] bg-white/40 px-3 py-3 shadow-lg sm:my-6 sm:gap-4 sm:rounded-[50px] sm:px-8 sm:py-4">
           <div className="flex flex-col items-center gap-1.5 text-center">
             <p className="flex h-5 w-5 items-center justify-center rounded-full bg-[#5E83A5] text-[10px] text-white sm:h-6 sm:w-6 sm:text-[12px]">

@@ -3,8 +3,9 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { UserIcon } from "./AuthIcons";
 import Avatar from "./Avatar";
-import { POPUP_ROBOT, confirmPopup } from "../utils/popup";
+import { confirmLogout, showGoodbye } from "../utils/popup";
 import { PROFILE_EVENT, greetingName } from "../lib/profile";
+import { isUnlimited } from "../lib/quota";
 
 const links = [
   { to: "/", label: "Beranda" },
@@ -15,24 +16,27 @@ const links = [
 
 const PROFILE_ICON = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0";
 const HISTORY_ICON = "M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4M12 7.5V12l3 2";
+const PACKAGE_ICON = "M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7ZM4 8.5l8 4.5 8-4.5M12 13v7";
 const LOGOUT_ICON = "M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10";
-const PREMIUM_ICON = "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z";
 
 const accountLinks = [
   { to: "/profile", label: "Profil saya", icon: PROFILE_ICON },
   { to: "/history", label: "Riwayat", icon: HISTORY_ICON },
-  { to: "/premium", label: "Paket Premium", icon: PREMIUM_ICON },
+  { to: "/premium", label: "Paket & kuota", icon: PACKAGE_ICON },
 ];
 
-function confirmLogout() {
-  return confirmPopup({
-    robot: POPUP_ROBOT.sapa,
-    title: "Yakin mau keluar?",
-    text: "Kamu perlu masuk lagi untuk membuka analisis, laporan darurat, dan riwayatmu.",
-    confirmText: "Ya, keluar",
-    cancelText: "Batal",
-    danger: true,
-  });
+// Konfirmasi keluar memakai nama & foto akun, lalu pamit singkat setelah keluar.
+function useLogoutFlow() {
+  const { username, avatar, photo, logout } = useAuth();
+  const navigate = useNavigate();
+
+  return async () => {
+    const name = greetingName(username);
+    if (!(await confirmLogout({ name, photo, avatar }))) return;
+    navigate("/");
+    logout();
+    void showGoodbye(name);
+  };
 }
 
 function MenuIcon({ path }: { path: string }) {
@@ -53,8 +57,8 @@ function MenuIcon({ path }: { path: string }) {
 }
 
 function ProfileMenu() {
-  const { username, logout } = useAuth();
-  const navigate = useNavigate();
+  const { username } = useAuth();
+  const handleLogout = useLogoutFlow();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const name = username || "Pengguna";
@@ -105,7 +109,9 @@ function ProfileMenu() {
         <Avatar className="h-10 w-10" />
         <span className="hidden min-w-0 text-left leading-tight lg:block">
           <span className="block truncate text-sm font-bold text-[#183B56]">Hai, {firstName}</span>
-          <span className="block text-[11.5px] font-medium text-[#5E83A5]">Paket Gratis</span>
+          <span className="block text-[11.5px] font-medium text-[#5E83A5]">
+            {isUnlimited(username) ? "Akun demo" : "Paket Waspada"}
+          </span>
         </span>
         <svg
           viewBox="0 0 24 24"
@@ -160,11 +166,9 @@ function ProfileMenu() {
           <button
             type="button"
             role="menuitem"
-            onClick={async () => {
+            onClick={() => {
               setOpen(false);
-              if (!(await confirmLogout())) return;
-              navigate("/");
-              logout();
+              void handleLogout();
             }}
             className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200"
           >
@@ -180,8 +184,8 @@ function ProfileMenu() {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { IsLoggedIn, username, logout } = useAuth();
-  const navigate = useNavigate();
+  const { IsLoggedIn, username } = useAuth();
+  const handleLogout = useLogoutFlow();
 
   useEffect(() => {
     function onScroll() {
@@ -326,11 +330,9 @@ export default function Navbar() {
                   ))}
                   <button
                     type="button"
-                    onClick={async () => {
+                    onClick={() => {
                       setOpen(false);
-                      if (!(await confirmLogout())) return;
-                      navigate("/");
-                      logout();
+                      void handleLogout();
                     }}
                     className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[14px] font-semibold text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200"
                   >

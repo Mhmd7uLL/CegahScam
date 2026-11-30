@@ -9,7 +9,12 @@ import {
   dummyAnalysisHistory,
   dummyEmergencyHistory,
 } from "../lib/historyDummy";
-import type { RiskCategory } from "../lib/historyDummy";
+import type {
+  AnalysisHistoryItem,
+  EmergencyHistoryItem,
+  RiskCategory,
+} from "../lib/historyDummy";
+import { readHistory } from "../lib/history";
 
 type TabKey = "emergency" | "analytic";
 
@@ -74,9 +79,14 @@ function ViewLink({ to, state, label }: { to: string; state: unknown; label: str
   );
 }
 
-function buildRows(tab: TabKey): Row[] {
+type HistoryData = {
+  analysis: AnalysisHistoryItem[];
+  emergency: EmergencyHistoryItem[];
+};
+
+function buildRows(tab: TabKey, data: HistoryData): Row[] {
   if (tab === "emergency") {
-    return dummyEmergencyHistory.map((item) => ({
+    return data.emergency.map((item) => ({
       id: item.id,
       cells: [
         formatDate(item.date),
@@ -92,7 +102,7 @@ function buildRows(tab: TabKey): Row[] {
     }));
   }
 
-  return dummyAnalysisHistory.map((item) => ({
+  return data.analysis.map((item) => ({
     id: item.id,
     cells: [
       formatDate(item.date),
@@ -117,7 +127,12 @@ export default function History() {
   const { username } = useAuth();
   const current = tabs.find((tab) => tab.key === activeTab) ?? tabs[0];
   const isDemo = username?.trim().toLowerCase() === DEMO_USERNAME;
-  const rows = isDemo ? buildRows(current.key) : [];
+  const own = readHistory(username);
+  const data: HistoryData = {
+    analysis: isDemo ? [...own.analysis, ...dummyAnalysisHistory] : own.analysis,
+    emergency: isDemo ? [...own.emergency, ...dummyEmergencyHistory] : own.emergency,
+  };
+  const rows = buildRows(current.key, data);
   const gridStyle = {
     gridTemplateColumns: "0.8fr 1fr 1.4fr 1.8fr 0.8fr",
   };
@@ -145,11 +160,7 @@ export default function History() {
         >
           {tabs.map((tab) => {
             const isActive = tab.key === activeTab;
-            const count = isDemo
-              ? tab.key === "emergency"
-                ? dummyEmergencyHistory.length
-                : dummyAnalysisHistory.length
-              : 0;
+            const count = tab.key === "emergency" ? data.emergency.length : data.analysis.length;
             return (
               <button
                 key={tab.key}
@@ -178,7 +189,7 @@ export default function History() {
 
         {isDemo && (
           <p className="mt-4 text-center text-xs text-[#5E83A5]">
-            Akun demo: isi tabel di bawah adalah data contoh.
+            Akun demo: sebagian isi tabel di bawah adalah data contoh.
           </p>
         )}
 

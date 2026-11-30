@@ -11,8 +11,9 @@ import {
 } from "../components/AuthIcons";
 import google from "../assets/Icon/google.svg";
 import robot from "../assets/Robots/robot-gembok.webp";
-import { readProfile } from "../lib/profile";
-import { POPUP_ROBOT, showPopup } from "../utils/popup";
+import { greetingName } from "../lib/profile";
+import { POPUP_ROBOT, showPopup, showWelcomePopup } from "../utils/popup";
+import { verifyAccount } from "../lib/accounts";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const trimmedUsername = username.trim();
@@ -49,17 +50,10 @@ export default function Login() {
       return;
     }
 
-    if (trimmedUsername === "admin@123" && password === "123") {
+    if (await verifyAccount(trimmedUsername, password)) {
       login(trimmedUsername);
       navigate(redirectTo, { replace: true });
-      const nama = readProfile(trimmedUsername).nama.trim().split(" ")[0];
-      void showPopup({
-        robot: POPUP_ROBOT.jempol,
-        title: "Berhasil masuk!",
-        text: `Selamat datang${nama ? `, ${nama}` : ""}. Riwayat analisis dan laporanmu siap dibuka.`,
-        confirmText: "Mulai",
-        autoCloseMs: 3000,
-      });
+      showWelcomePopup(greetingName(trimmedUsername), redirectTo === "/");
       return;
     }
 

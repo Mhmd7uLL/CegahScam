@@ -12,12 +12,16 @@ import {
   UserIcon,
 } from "../components/AuthIcons";
 import { EMPTY_PROFILE, STATUS_OPTIONS, writeProfile } from "../lib/profile";
-import { POPUP_ROBOT, showPopup } from "../utils/popup";
+import { POPUP_ROBOT, showPopup, showRegisteredPopup } from "../utils/popup";
 import google from "../assets/Icon/google.svg";
 import robot from "../assets/Robots/robot-senang.webp";
+import { toLocalPhone } from "../lib/phone";
+import { accountExists, registerAccount } from "../lib/accounts";
+import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [nama, setNama] = useState("");
   const [username, setUsername] = useState("");
   const [telepon, setTelepon] = useState("");
@@ -35,6 +39,8 @@ export default function Register() {
       ? "Nama lengkap wajib diisi."
       : !trimmedUsername
         ? "Username atau email wajib diisi."
+        : accountExists(trimmedUsername)
+          ? "Username atau email ini sudah terdaftar. Silakan masuk atau gunakan yang lain."
         : telepon.replace(/\D/g, "").length < 9
           ? "Nomor telepon belum lengkap. Contoh: 081234567890."
           : !status
@@ -60,9 +66,9 @@ export default function Register() {
     setIsConsentOpen(true);
   };
 
-  const handleRegistered = () => {
+  const handleRegistered = async () => {
     const trimmedUsername = username.trim();
-    // TODO: kirim data pendaftaran ke backend di sini.
+    await registerAccount(trimmedUsername, password);
     writeProfile(trimmedUsername, {
       ...EMPTY_PROFILE,
       nama: nama.trim(),
@@ -70,13 +76,9 @@ export default function Register() {
       telepon: telepon.trim(),
       status,
     });
-    navigate("/login", { replace: true, state: { registered: trimmedUsername } });
-    void showPopup({
-      robot: POPUP_ROBOT.senang,
-      title: "Akun berhasil dibuat!",
-      text: `Selamat bergabung, ${nama.trim().split(" ")[0]}. Masuk pakai akun barumu untuk mulai memakai CegahScam.`,
-      confirmText: "Masuk sekarang",
-    });
+    login(trimmedUsername);
+    navigate("/", { replace: true });
+    showRegisteredPopup(nama.trim().split(" ")[0]);
   };
 
   return (
@@ -130,7 +132,7 @@ export default function Register() {
             type="tel"
             value={telepon}
             onChange={(value) => {
-              setTelepon(value);
+              setTelepon(toLocalPhone(value));
               if (error) setError("");
             }}
             icon={<PhoneIcon className="h-[18px] w-[18px]" />}
@@ -226,7 +228,7 @@ export default function Register() {
         onClose={() => setIsConsentOpen(false)}
         onContinue={() => {
           setIsConsentOpen(false);
-          handleRegistered();
+          void handleRegistered();
         }}
       />
     </AuthLayout>

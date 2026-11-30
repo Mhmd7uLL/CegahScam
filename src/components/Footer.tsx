@@ -5,6 +5,7 @@ const links = [
   { to: "/analysis", label: "Analisis" },
   { to: "/emergency", label: "Darurat" },
   { to: "/education", label: "Edukasi" },
+  { to: "/premium", label: "Paket Premium" },
 ];
 
 export default function Footer() {

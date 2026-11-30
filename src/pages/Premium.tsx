@@ -1,28 +1,45 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import BackLink from "../components/BackLink";
-import piala from "../assets/Robots/robot-piala.webp";
+import perisai from "../assets/Robots/robot-perisai.webp";
+import usePageTitle from "../hooks/usePageTitle";
+import { useAuth } from "../context/AuthContext";
+
+// Rancangan paket. Harga dan isi masih bisa berubah sebelum pembayaran dibuka.
+type Billing = "bulanan" | "tahunan";
 
 const FREE_FEATURES = [
-  "Analisis pesan chat, nomor telepon, dan tangkapan layar",
-  "3 laporan darurat lengkap dengan PDF",
+  "3 cek analisis per bulan (chat, nomor, atau tangkapan layar)",
+  "1 laporan darurat per bulan, lengkap dengan PDF",
   "Riwayat analisis dan laporan",
-  "Materi edukasi dan kuis per bab",
+  "Semua materi edukasi dan kuis",
 ];
 
-// Rencana fitur Premium. Isinya masih bisa berubah sebelum rilis.
+const TOPUP_FEATURES = [
+  "Tambahan 10 cek analisis",
+  "Tambahan 1 laporan darurat",
+  "Berlaku 30 hari sejak dibeli",
+  "Tanpa langganan, beli saat perlu",
+];
+
 const PREMIUM_FEATURES = [
-  "Laporan darurat tanpa batas jatah",
-  "Jatah analisis lebih banyak setiap hari",
-  "Riwayat tersimpan lebih lama",
-  "Bantuan prioritas saat menyusun laporan",
+  "100 cek analisis setiap bulan",
+  "Laporan darurat tanpa batas",
+  "Semua fitur Waspada tetap termasuk",
+  "Batalkan kapan saja, tanpa biaya tambahan",
 ];
 
-function Check({ muted = false }: { muted?: boolean }) {
+const PRICES: Record<Billing, { price: string; note: string; value: string }> = {
+  bulanan: { price: "Rp15.000", note: "per bulan", value: "Sekitar Rp150 per cek, 3x lebih hemat dari Siaga" },
+  tahunan: { price: "Rp150.000", note: "per tahun", value: "Setara Rp12.500 per bulan, hemat Rp30.000" },
+};
+
+function Check({ tone = "blue" }: { tone?: "blue" | "muted" }) {
+  const color = tone === "muted" ? "text-[#5E83A5]" : "text-[#2b86c4]";
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={`mt-0.5 h-[18px] w-[18px] shrink-0 ${muted ? "text-[#5E83A5]" : "text-[#2b86c4]"}`}
+      className={`mt-0.5 h-[18px] w-[18px] shrink-0 ${color}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2.4"
@@ -34,64 +51,129 @@ function Check({ muted = false }: { muted?: boolean }) {
   );
 }
 
+function SoonButton({ primary = false }: { primary?: boolean }) {
+  return (
+    <button
+      type="button"
+      disabled
+      className={`w-full cursor-not-allowed rounded-2xl py-3 text-sm font-semibold ${
+        primary ? "bg-[#2b86c4]/15 text-[#1F5F8B]" : "bg-[#E3ECF5] text-[#5E83A5]"
+      }`}
+    >
+      Segera hadir
+    </button>
+  );
+}
+
 export default function Premium() {
-  useEffect(() => {
-    document.title = "Paket Premium - CegahScam";
-  }, []);
+  usePageTitle("Paket Premium - CegahScam");
+  const { IsLoggedIn } = useAuth();
+  const [billing, setBilling] = useState<Billing>("bulanan");
 
   return (
     <main className="flex w-full flex-1 justify-center px-4 pb-16 pt-24 sm:pt-28">
-      <div className="relative w-full max-w-[960px]">
+      <div className="relative w-full max-w-[1080px]">
         <div className="mb-4 sm:absolute sm:left-0 sm:top-0 sm:mb-0">
-          <BackLink to="/profile" label="Profil" />
+          <BackLink to="/" label="Beranda" />
         </div>
         <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
           Paket CegahScam
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-center text-sm text-[#3F4E5E] sm:text-[15px]">
-          Paket Premium belum bisa dibeli. Ini gambaran fitur yang sedang kami siapkan.
+        <p className="mx-auto mt-2 max-w-lg text-center text-sm text-[#3F4E5E] sm:text-[15px]">
+          Mulai gratis dengan Waspada. Tambah kuota dengan Siaga saat perlu, atau berlangganan
+          Perisai jika kamu rutin memeriksa pesan dan nomor yang mencurigakan.
         </p>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:gap-6">
-          <section className="flex flex-col rounded-[28px] bg-white/60 px-6 py-7 shadow-md sm:rounded-[36px] sm:px-8 sm:py-8">
-            <p className="text-sm font-semibold text-[#5E83A5]">Paket kamu sekarang</p>
-            <h2 className="mt-1 text-2xl font-bold text-[#183B56]">Gratis</h2>
-            <p className="mt-1 text-sm text-[#3F4E5E]">Cukup untuk cek dan lapor sesekali.</p>
-
+        <div className="mt-8 grid gap-5 md:grid-cols-[1fr_1fr_1.15fr] md:items-stretch lg:mt-10">
+          {/* Gratis */}
+          <section className="flex flex-col rounded-[28px] bg-white/60 px-6 py-7 shadow-md sm:px-7">
+            <p className="text-[13px] font-semibold text-[#5E83A5]">Gratis</p>
+            <h2 className="mt-1 text-xl font-bold text-[#183B56]">Waspada</h2>
+            <p className="mt-1 text-sm text-[#3F4E5E]">Perlindungan dasar untuk cek sesekali.</p>
+            <p className="mt-5 text-[28px] font-bold leading-none text-[#183B56]">Rp0</p>
+            <p className="mt-2 text-[13px] text-[#5E83A5]">Kuota diperbarui setiap tanggal 1</p>
             <ul className="mt-6 flex flex-col gap-3 text-sm text-[#26384A]">
               {FREE_FEATURES.map((feature) => (
                 <li key={feature} className="flex gap-2.5">
-                  <Check muted />
+                  <Check tone="muted" />
                   {feature}
                 </li>
               ))}
             </ul>
-
             <p className="mt-auto pt-7 text-center text-sm font-semibold text-[#5E83A5]">
-              Sedang kamu pakai
+              {IsLoggedIn ? "Paket kamu sekarang" : "Langsung aktif setelah daftar"}
             </p>
           </section>
 
-          <section className="relative flex flex-col overflow-hidden rounded-[28px] bg-white px-6 py-7 shadow-xl shadow-[#446685]/15 ring-2 ring-[#85B6FF] sm:rounded-[36px] sm:px-8 sm:py-8">
+          {/* Isi ulang */}
+          <section className="flex flex-col rounded-[28px] bg-white px-6 py-7 shadow-md sm:px-7">
+            <p className="text-[13px] font-semibold text-[#5E83A5]">Isi Ulang</p>
+            <h2 className="mt-1 text-xl font-bold text-[#183B56]">Siaga</h2>
+            <p className="mt-1 text-sm text-[#3F4E5E]">Tambahan kuota saat dibutuhkan di tengah bulan.</p>
+            <p className="mt-5 text-[28px] font-bold leading-none text-[#183B56]">
+              Rp5.000
+              <span className="ml-1.5 text-sm font-medium text-[#5E83A5]">sekali beli</span>
+            </p>
+            <p className="mt-2 text-[13px] text-[#5E83A5]">Sekitar Rp500 per cek</p>
+            <ul className="mt-6 flex flex-col gap-3 text-sm text-[#26384A]">
+              {TOPUP_FEATURES.map((feature) => (
+                <li key={feature} className="flex gap-2.5">
+                  <Check />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-7">
+              <SoonButton />
+            </div>
+          </section>
+
+          {/* Premium */}
+          <section className="relative flex flex-col rounded-[28px] bg-white px-6 py-7 shadow-lg shadow-[#2b86c4]/10 ring-2 ring-[#2b86c4] sm:px-7">
             <img
-              src={piala}
+              src={perisai}
               alt=""
               aria-hidden="true"
-              className="absolute right-4 top-4 h-24 w-auto object-contain sm:right-6 sm:top-5 sm:h-28"
+              className="pointer-events-none absolute right-4 top-4 h-20 w-auto object-contain"
             />
-            <p className="w-fit rounded-full bg-[#FFF4E0] px-3 py-1 text-xs font-semibold text-[#9A5B00]">
-              Segera hadir
-            </p>
-            <h2 className="mt-3 text-2xl font-bold text-[#183B56]">Premium</h2>
-            <p className="mt-1 max-w-[60%] text-sm text-[#3F4E5E]">
-              Harga diumumkan saat paket ini rilis.
+            <p className="text-[13px] font-semibold text-[#2b86c4]">Premium</p>
+            <h2 className="mt-1 text-xl font-bold text-[#183B56]">Perisai</h2>
+            <p className="mt-1 max-w-[65%] text-sm text-[#3F4E5E]">
+              Sering menerima pesan atau telepon mencurigakan.
             </p>
 
+            <div
+              role="radiogroup"
+              aria-label="Periode tagihan"
+              className="mt-5 flex w-fit gap-1 rounded-full bg-[#EEF4FA] p-1"
+            >
+              {(["bulanan", "tahunan"] as Billing[]).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={billing === option}
+                  onClick={() => setBilling(option)}
+                  className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47a8e4]/50 ${
+                    billing === option
+                      ? "bg-white text-[#1F5F8B] shadow-sm"
+                      : "text-[#5E83A5] hover:text-[#183B56]"
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-4 text-[28px] font-bold leading-none text-[#183B56]">
+              {PRICES[billing].price}
+              <span className="ml-1.5 text-sm font-medium text-[#5E83A5]">
+                {PRICES[billing].note}
+              </span>
+            </p>
+            <p className="mt-2 text-[13px] font-semibold text-[#1F7A53]">{PRICES[billing].value}</p>
+
             <ul className="mt-6 flex flex-col gap-3 text-sm text-[#26384A]">
-              <li className="flex gap-2.5 font-semibold">
-                <Check />
-                Semua fitur paket Gratis
-              </li>
               {PREMIUM_FEATURES.map((feature) => (
                 <li key={feature} className="flex gap-2.5">
                   <Check />
@@ -101,19 +183,15 @@ export default function Premium() {
             </ul>
 
             <div className="mt-auto pt-7">
-              <button
-                type="button"
-                disabled
-                className="w-full cursor-not-allowed rounded-2xl bg-[#B9C8DA] py-3 text-sm font-semibold text-white"
-              >
-                Belum bisa dibeli
-              </button>
-              <p className="mt-2.5 text-center text-xs text-[#5E83A5]">
-                Daftar fitur masih rencana dan bisa berubah.
-              </p>
+              <SoonButton primary />
             </div>
           </section>
         </div>
+
+        <p className="mt-5 text-center text-xs text-[#5E83A5]">
+          Pembayaran belum dibuka. Harga dan isi paket dapat berubah sebelum peluncuran.
+        </p>
+
       </div>
     </main>
   );

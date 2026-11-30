@@ -1,12 +1,10 @@
-import { POPUP_ROBOT, showPopup } from "./popup";
+import { POPUP_ROBOT, showHeroPopup } from "./popup";
 
 export const showLoginAlert = (): Promise<boolean> =>
-  showPopup({
+  showHeroPopup({
     robot: POPUP_ROBOT.gembok,
-    title: "Masuk dulu, yuk",
-    text: "Analisis dan laporan darurat khusus untuk pengguna yang sudah masuk. Semua hasilnya otomatis tersimpan di Riwayat akunmu.",
-    confirmText: "Masuk sekarang",
-    cancelText: "Nanti saja",
-    closeButton: true,
-    footerHtml: `<span>Belum punya akun? <a href="/register">Daftar gratis</a></span>`,
+    title: "Masuk untuk melanjutkan",
+    text: "Analisis dan laporan darurat tersedia untuk pengguna terdaftar, dan hasilnya tersimpan otomatis di Riwayat.",
+    confirmText: "Masuk",
+    footerHtml: `<span>Belum punya akun? <a href="/register" data-to="/register">Daftar gratis</a></span>`,
   });

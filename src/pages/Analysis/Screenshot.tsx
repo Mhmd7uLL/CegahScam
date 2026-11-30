@@ -3,17 +3,17 @@ import { showFileError } from "../../utils/popup";
 import { useEffect, useState } from "react";
 import AnalysisHook from "../../components/AnalysisHook";
 import BackLink from "../../components/BackLink";
-import DraftRestoredNotice from "../../components/DraftRestoredNotice";
 import { apiUrl } from "../../lib/api";
 import {
   clearDraft,
-  discardDraftAndReload,
-  draftHasContent,
-  getDraftSavedAt,
   readDraft,
   writeDraft,
 } from "../../lib/draft";
 import LoadingOverlay from "../../components/LoadingOverlay";
+import useQuotaGate from "../../hooks/useQuotaGate";
+import { errorMessage, readApiResponse } from "../../lib/apiResponse";
+
+import type { RiskCategory } from "../../lib/historyDummy";
 
 type ScreenshotDraft = {
   platform: string;
@@ -22,9 +22,8 @@ type ScreenshotDraft = {
 const DRAFT_KEY = "analysis-screenshot";
 
 export default function Screenshot() {
+  const { ensureQuota, recordQuota } = useQuotaGate("analysis");
   const [draft] = useState(() => readDraft<ScreenshotDraft>(DRAFT_KEY));
-  const [draftSavedAt] = useState(() => getDraftSavedAt(DRAFT_KEY));
-  const [restoredDraft] = useState(() => draftHasContent(draft));
   const [fileBukti, setFileBukti] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [platform, setPlatform] = useState(draft?.platform ?? "");
@@ -62,6 +61,7 @@ export default function Screenshot() {
 
   async function submitForm(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!(await ensureQuota())) return;
     setLoading(true);
     setError("");
 
@@ -84,15 +84,23 @@ export default function Screenshot() {
           body: fd,
         });
 
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.message || "Terjadi kesalahan saat mengirim laporan.");
-        }
+        const data = await readApiResponse(res);
         clearDraft(DRAFT_KEY);
+        recordQuota({
+          type: "analysis",
+          item: {
+            typeLabel: "Tangkapan layar",
+            input: platform ? `Tangkapan layar dari ${platform}` : "Tangkapan layar",
+            riskCategory: (data as { risk_category?: RiskCategory }).risk_category ?? "Tidak Ada Indikasi",
+            riskScore: (data as { risk_score?: number }).risk_score ?? 0,
+            route: "/analysis/resultscreenshot",
+            state: { result: data, subject: platform },
+          },
+        });
         navigate("/analysis/resultscreenshot", { state: { result: data, subject: platform } });
     } catch (error) {
       console.error("Terjadi kesalahan:", error);
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan saat mengirim laporan.");   
+      setError(errorMessage(error));   
 
     } finally {
       setLoading(false);
@@ -150,12 +158,6 @@ export default function Screenshot() {
         <div id="title" className="form-title">
           <h1>Silahkan isi pertanyaan berikut</h1>
         </div>
-        {restoredDraft && (
-          <DraftRestoredNotice
-            savedAt={draftSavedAt}
-            onDiscard={() => discardDraftAndReload(DRAFT_KEY)}
-          />
-        )}
         <form className="form-body" onSubmit={submitForm}>
           <fieldset id="bank-ewallet" className="form-fieldset">
             <legend className="form-legend">

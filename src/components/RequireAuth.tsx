@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { LOGGED_OUT_KEY, useAuth } from "../context/AuthContext";
 
 // Halaman di dalam wrapper ini hanya bisa dibuka setelah login.
 export default function RequireAuth() {
@@ -7,6 +7,10 @@ export default function RequireAuth() {
   const location = useLocation();
 
   if (!IsLoggedIn) {
+    // Penanda ini dihapus sendiri oleh AuthContext sesaat setelah keluar.
+    if (sessionStorage.getItem(LOGGED_OUT_KEY)) {
+      return <Navigate to="/" replace />;
+    }
     return (
       <Navigate
         to="/login"

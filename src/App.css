@@ -22,14 +22,16 @@
   .cs-pop-art.is-danger::before {
     @apply bg-[#FDECEC];
   }
-  .cs-pop-art img {
+  .cs-pop-art > img {
     @apply relative h-24 w-auto select-none object-contain drop-shadow-lg;
   }
   .cs-pop-title {
     @apply mt-5 text-lg font-bold leading-snug text-[#26384A];
+    text-wrap: balance;
   }
   .cs-pop-text {
     @apply mx-auto mt-2 max-w-[300px] text-sm leading-relaxed text-[#667085];
+    text-wrap: balance;
   }
   .cs-pop-actions {
     @apply mt-6! flex! w-full! flex-col-reverse gap-2.5! sm:flex-row;
@@ -525,4 +527,115 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Pop-up sambutan & keluar */
+@layer components {
+  .cs-pop-name {
+    @apply text-[#2b86c4];
+  }
+  .cs-pop-shortcuts {
+    @apply mt-6 grid grid-cols-3 gap-2;
+  }
+  .cs-pop-shortcut {
+    @apply flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border border-[#DCE6F2] bg-[#F7FAFD] px-2 py-3 text-[13px] font-semibold text-[#26384A] transition duration-200 hover:-translate-y-0.5 hover:border-[#85B6FF] hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30;
+  }
+  .cs-pop-shortcut svg {
+    @apply h-5 w-5 text-[#2b86c4];
+  }
+  .cs-pop-actions-link {
+    @apply mt-4! flex! w-full! justify-center;
+  }
+  .cs-pop-link {
+    @apply cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-[#5E83A5] transition hover:text-[#26384A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25;
+  }
+  .cs-pop-art-avatar::before {
+    @apply h-28 w-28 bg-[#EAF2FF];
+  }
+  .cs-pop-avatar {
+    @apply relative block h-24 w-24 overflow-hidden rounded-full shadow-lg shadow-[#446685]/20 ring-4 ring-white;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-pop-wave > img {
+    transform-origin: 50% 90%;
+    animation: cs-pop-wave 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.1s both;
+  }
+  .cs-pop-shortcut {
+    animation: cs-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .cs-pop-shortcut:nth-child(1) { animation-delay: 0.25s; }
+  .cs-pop-shortcut:nth-child(2) { animation-delay: 0.32s; }
+  .cs-pop-shortcut:nth-child(3) { animation-delay: 0.39s; }
+}
+
+@keyframes cs-pop-wave {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.6);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06) rotate(-6deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pop-up momen (masuk, daftar, keluar): pita ilustrasi + robot besar */
+@layer components {
+  .cs-pop-hero {
+    @apply w-[min(92vw,420px)]! overflow-hidden! px-0! pt-0! pb-7!;
+  }
+  .cs-hero-band {
+    @apply relative flex h-44 items-end justify-center overflow-hidden bg-linear-to-b from-[#DCEAFB] to-[#F3F8FE];
+  }
+  .cs-hero-band::before {
+    content: "";
+    @apply absolute -bottom-16 left-1/2 h-28 w-72 -translate-x-1/2 rounded-[50%] bg-white;
+  }
+  .cs-hero-robot {
+    @apply relative z-10 -mb-2 h-40 w-auto select-none drop-shadow-[0_14px_18px_rgba(43,134,196,0.22)];
+  }
+  .cs-hero-content {
+    @apply px-7 pt-4;
+  }
+  .cs-pop-hero .cs-pop-title {
+    @apply mt-0 text-xl;
+  }
+  .cs-hero-actions {
+    @apply mt-6! flex! w-full! px-7!;
+  }
+  .cs-hero-actions .cs-pop-confirm {
+    @apply w-full py-3;
+  }
+  .cs-pop-hero .cs-pop-footer {
+    @apply mx-7!;
+  }
+  .cs-pop-hero .cs-pop-close {
+    @apply bg-white/70!;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-hero-robot {
+    animation: cs-hero-rise 0.7s cubic-bezier(0.34, 1.35, 0.64, 1) 0.05s both;
+  }
+}
+
+@keyframes cs-hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }

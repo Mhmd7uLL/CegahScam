@@ -13,6 +13,7 @@ type AuthFieldProps = {
   autoComplete?: string;
   hint?: string;
   inputMode?: "text" | "numeric" | "tel" | "email";
+  disabled?: boolean;
 };
 
 export default function AuthField({
@@ -26,6 +27,7 @@ export default function AuthField({
   autoComplete,
   hint,
   inputMode,
+  disabled = false,
 }: AuthFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -54,8 +56,9 @@ export default function AuthField({
           placeholder={placeholder}
           autoComplete={autoComplete}
           inputMode={inputMode}
+          disabled={disabled}
           aria-describedby={hint ? hintId : undefined}
-          className={`form-input bg-white! py-2! ${icon ? "pl-11" : ""} ${isPassword ? "pr-11" : ""}`}
+          className={`form-input bg-white! py-2! disabled:cursor-not-allowed disabled:bg-[#F5F7FA]! disabled:text-[#5E83A5] ${icon ? "pl-11" : ""} ${isPassword ? "pr-11" : ""}`}
         />
 
         {isPassword && (

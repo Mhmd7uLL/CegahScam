@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { writeDraft } from "../../lib/draft";
@@ -16,6 +16,9 @@ import {
   printReportDocument,
 } from "../../lib/reportDocument";
 import type { ReportDetailRow } from "../../lib/reportDocument";
+import { displayPhone } from "../../lib/phone";
+import usePageTitle from "../../hooks/usePageTitle";
+import { markRevision } from "../../lib/quota";
 
 type ActionStep = {
   title: string;
@@ -390,9 +393,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
 
-  useEffect(() => {
-    document.title = `Laporan ${copy.label} - CegahScam`;
-  }, [copy.label]);
+  usePageTitle(`Laporan ${copy.label} - CegahScam`);
 
   const summary = getReportSummary(
     data?.ai_kronologi || data?.emergencyResponse,
@@ -767,7 +768,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
                               href={`tel:${onlyDigits(phone)}`}
                               className="text-[13px] font-semibold text-[#52789A] hover:underline"
                             >
-                              {phone}
+                              {displayPhone(phone)}
                             </a>
                           )}
                           {wa && (
@@ -777,7 +778,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
                               rel="noreferrer"
                               className="text-[13px] font-semibold text-[#1F7A53] hover:underline"
                             >
-                              WhatsApp: {wa}
+                              WhatsApp: {displayPhone(wa)}
                             </a>
                           )}
                           {item.email && (
@@ -866,6 +867,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
             to={copy.formPath}
             onClick={() => {
               if (form) restoreFormDraft(kind, form);
+              markRevision(DRAFT_KEYS[kind]);
             }}
             className="rounded-full bg-white px-4 py-2 font-bold text-[#5E83A5] shadow-md transition hover:-translate-y-0.5 hover:bg-[#5E83A5] hover:text-white"
           >

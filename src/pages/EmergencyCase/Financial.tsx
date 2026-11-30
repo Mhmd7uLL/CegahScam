@@ -2,18 +2,17 @@ import { useNavigate } from "react-router-dom";
 import { showFileError } from "../../utils/popup";
 import { useEffect, useState } from "react";
 import BackLink from "../../components/BackLink";
-import DraftRestoredNotice from "../../components/DraftRestoredNotice";
 import EmergencyHook from "../../components/EmergencyHook";
 import { apiUrl } from "../../lib/api";
 import {
   clearDraft,
-  discardDraftAndReload,
-  draftHasContent,
-  getDraftSavedAt,
   readDraft,
   writeDraft,
 } from "../../lib/draft";
 import LoadingOverlay from "../../components/LoadingOverlay";
+import useQuotaGate from "../../hooks/useQuotaGate";
+import { errorMessage, readApiResponse } from "../../lib/apiResponse";
+import { shorten } from "../../lib/history";
 
 type FinancialDraft = {
   jenisBank: string;
@@ -32,9 +31,8 @@ type FinancialDraft = {
 const DRAFT_KEY = "emergency-financial";
 
 export default function Financial() {
+  const { ensureQuota, recordQuota } = useQuotaGate("emergency", "emergency-financial");
   const [draft] = useState(() => readDraft<FinancialDraft>(DRAFT_KEY));
-  const [draftSavedAt] = useState(() => getDraftSavedAt(DRAFT_KEY));
-  const [restoredDraft] = useState(() => draftHasContent(draft));
   const [fileBukti, setFileBukti] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [showInputLainnya, setShowInputLainnya] = useState(draft?.showInputLainnya ?? false);
@@ -126,6 +124,7 @@ export default function Financial() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!(await ensureQuota())) return;
     setLoading(true);
     setError("");
 
@@ -201,33 +200,36 @@ export default function Financial() {
         body: fd,
       });
 
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.message || "Terjadi kesalahan saat mengirim laporan.");
-    }
+    const data = await readApiResponse(response);
     // Draft sengaja tidak dihapus: saat "Perbaiki Laporan", isian lama tetap ada untuk diedit.
-    navigate("/report/financial", {
-      state: {
-        result: data,
-        form: {
-          jenisBank,
-          kanalMedia,
-          tanggalKejadian,
-          tujuanTransaksi,
-          namaInstitusi,
-          nomorRekening,
-          namaPemilikRekening,
-          nominalKerugian,
-          detailKronologi,
-          showInputLainnya,
-          tindakanLainnya,
-          bukti: fileBukti.name,
-        },
+    const form = {
+      jenisBank,
+      kanalMedia,
+      tanggalKejadian,
+      tujuanTransaksi,
+      namaInstitusi,
+      nomorRekening,
+      namaPemilikRekening,
+      nominalKerugian,
+      detailKronologi,
+      showInputLainnya,
+      tindakanLainnya,
+      bukti: fileBukti.name,
+    };
+    recordQuota({
+      type: "emergency",
+      item: {
+        kind: "financial",
+        caseLabel: "Kerugian finansial",
+        input: `Kerugian Rp${Number(nominalKerugian || 0).toLocaleString("id-ID")} · ${namaInstitusi}`,
+        chronology: shorten(detailKronologi || String((data as { ai_kronologi?: string }).ai_kronologi ?? ""), 160),
+        state: { result: data, form },
       },
     });
+    navigate("/report/financial", { state: { result: data, form } });
     } catch (error) {
       console.error("Error submitting report:", error);
-      setError("Terjadi kesalahan saat mengirim laporan.");
+      setError(errorMessage(error));
       setLoading(false);
     } finally {
       setLoading(false);  
@@ -284,12 +286,6 @@ export default function Financial() {
         <div id="title" className="form-title">
           <h1>Laporkan kerugian finansial kamu</h1>
         </div>
-        {restoredDraft && (
-          <DraftRestoredNotice
-            savedAt={draftSavedAt}
-            onDiscard={() => discardDraftAndReload(DRAFT_KEY)}
-          />
-        )}
         <form className="form-body" onSubmit={handleSubmit}>
           <fieldset id="bank-ewallet" className="form-fieldset">
             <legend className="form-legend">

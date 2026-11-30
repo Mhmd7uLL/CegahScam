@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { NAVIGATE_EVENT } from "./utils/popup";
 import "./App.css";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -37,6 +38,19 @@ function ScrollToTop() {
   return null;
 }
 
+// Pop-up di luar React (SweetAlert) memindahkan halaman lewat event ini.
+function PopupNavigation() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const go = (event: Event) => navigate((event as CustomEvent<string>).detail);
+    window.addEventListener(NAVIGATE_EVENT, go);
+    return () => window.removeEventListener(NAVIGATE_EVENT, go);
+  }, [navigate]);
+
+  return null;
+}
+
 function App() {
   const pageLocation = useLocation();
   const hideFooter = ["/login", "/register"].includes(pageLocation.pathname);
@@ -44,6 +58,7 @@ function App() {
   return (
     <div className="relative flex min-h-screen flex-col bg-linear-to-br from-[#F5F7FA] to-[#C3CFE2]">
       <ScrollToTop />
+      <PopupNavigation />
       <Navbar />
 
       <Routes>
@@ -55,6 +70,7 @@ function App() {
         <Route path="/analysis" element={<Analysis />} />
         <Route path="/emergency" element={<Emergency />} />
         <Route path="/education" element={<Education />} />
+        <Route path="/premium" element={<Premium />} />
         <Route path="/syarat-ketentuan" element={<Legal doc="terms" />} />
         <Route path="/kebijakan-privasi" element={<Legal doc="privacy" />} />
         <Route element={<RequireAuth />}>
@@ -70,7 +86,6 @@ function App() {
           <Route path="/report/financial" element={<EmergencyReportView kind="financial" />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/history" element={<History />} />
-          <Route path="/premium" element={<Premium />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

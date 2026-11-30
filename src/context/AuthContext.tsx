@@ -13,6 +13,8 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+export const LOGGED_OUT_KEY = "cegahscam:logged-out";
+
 const photoKey = (username: string) =>
   `cegahscam:photo:${username.trim().toLowerCase()}`;
 
@@ -57,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = (username: string) => {
     localStorage.setItem("IsLoggedIn", "true");
     localStorage.setItem("username", username);
+    sessionStorage.removeItem(LOGGED_OUT_KEY);
 
     setIsLoggedIn(true);
     setUsername(username);
@@ -67,6 +70,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem("IsLoggedIn");
     localStorage.removeItem("username");
     clearDrafts();
+    // Keluar yang disengaja: halaman terkunci diarahkan ke Beranda, bukan ke Masuk.
+    sessionStorage.setItem(LOGGED_OUT_KEY, "1");
+    window.setTimeout(() => sessionStorage.removeItem(LOGGED_OUT_KEY), 1500);
 
     setIsLoggedIn(false);
     setUsername(null);

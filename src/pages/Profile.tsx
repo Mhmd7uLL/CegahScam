@@ -16,7 +16,12 @@ import {
   writeProfile,
 } from "../lib/profile";
 import type { UserProfile } from "../lib/profile";
+import { PROVINSI, kotaDi } from "../lib/wilayah";
+import { clearQuota, isUnlimited, remaining } from "../lib/quota";
 import { POPUP_ROBOT, confirmPopup, showFileError, showPopup } from "../utils/popup";
+import { toLocalPhone } from "../lib/phone";
+import { changePassword, deleteAccount } from "../lib/accounts";
+import { clearHistory } from "../lib/history";
 
 type ProfileForm = UserProfile & {
   username: string;
@@ -84,6 +89,7 @@ export default function Profile() {
 
   const [initial, setInitial] = useState<ProfileForm>(() => ({
     ...readProfile(username),
+    telepon: toLocalPhone(readProfile(username).telepon),
     username: username ?? "",
     password: "",
   }));
@@ -98,7 +104,7 @@ export default function Profile() {
   const set = (key: keyof ProfileForm) => (value: string) =>
     setFormData((current) => ({ ...current, [key]: value }));
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const email = formData.email.trim();
@@ -112,20 +118,52 @@ export default function Profile() {
       return;
     }
 
-    // TODO: kirim perubahan profil (termasuk username & kata sandi) ke backend di sini.
+    if (formData.password) {
+      if (formData.password.length < 8) {
+        void showPopup({
+          robot: POPUP_ROBOT.kaget,
+          title: "Kata sandi terlalu pendek",
+          text: "Kata sandi baru minimal 8 karakter.",
+          confirmText: "Perbaiki",
+        });
+        return;
+      }
+      if (!username || !(await changePassword(username, formData.password))) {
+        await showPopup({
+          robot: POPUP_ROBOT.mikir,
+          title: "Kata sandi tidak diubah",
+          text: "Kata sandi akun demo tidak dapat diganti. Perubahan data diri lainnya tetap disimpan.",
+        });
+      }
+    }
+
+    // TODO: kirim perubahan profil ke backend di sini.
     const profile = toProfile(formData);
     if (username) writeProfile(username, profile);
     const saved = { ...formData, password: "" };
     setInitial(saved);
     setFormData(saved);
 
+    const complete = missingReportFields(profile).length === 0;
+
+    if (fromReport && complete) {
+      const back = await showPopup({
+        robot: POPUP_ROBOT.jempol,
+        title: "Profil berhasil disimpan",
+        text: "Data dirimu sudah lengkap. Kembali ke laporan untuk mengunduh PDF.",
+        confirmText: "Kembali ke laporan",
+        cancelText: "Tetap di profil",
+      });
+      if (back) navigate(-1);
+      return;
+    }
+
     void showPopup({
       robot: POPUP_ROBOT.jempol,
       title: "Profil berhasil disimpan",
-      text:
-        missingReportFields(profile).length === 0
-          ? "Data dirimu sudah lengkap dan siap dipakai untuk surat laporan darurat."
-          : "Perubahan tersimpan. Lengkapi alamat sebelum mengunduh PDF laporan darurat.",
+      text: complete
+        ? "Data dirimu sudah lengkap dan siap dipakai untuk surat laporan darurat."
+        : "Perubahan tersimpan. Lengkapi alamat sebelum mengunduh PDF laporan darurat.",
       autoCloseMs: 3000,
     });
   };
@@ -174,7 +212,12 @@ export default function Profile() {
     if (!ok) return;
 
     // TODO: panggil endpoint hapus akun di backend di sini.
-    if (username) clearProfile(username);
+    if (username) {
+      clearProfile(username);
+      deleteAccount(username);
+      clearQuota(username);
+      clearHistory(username);
+    }
     setPhoto(null);
     navigate("/", { replace: true });
     logout();
@@ -199,12 +242,12 @@ export default function Profile() {
         </p>
 
         {fromReport && missing.length > 0 && (
-          <div
+          <p
             role="status"
-            className="mx-auto mt-6 max-w-[720px] rounded-2xl bg-[#FFF4E0] px-4 py-3 text-center text-sm text-[#7A4A00]"
+            className="mx-auto mt-5 w-fit max-w-full rounded-xl bg-[#EAF2FF] px-4 py-2.5 text-center text-sm text-[#1F4E79]"
           >
-            Lengkapi {missing.join(", ").toLowerCase()} dulu, lalu kembali ke laporanmu untuk mengunduh PDF.
-          </div>
+            Lengkapi alamat di bawah untuk mengunduh PDF laporan.
+          </p>
         )}
 
         <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-6">
@@ -324,15 +367,19 @@ export default function Profile() {
               <p className="text-xs font-semibold uppercase tracking-wide text-[#446685]">
                 Paket kamu
               </p>
-              <p className="mt-1 text-base font-bold text-[#183B56]">Gratis</p>
+              <p className="mt-1 text-base font-bold text-[#183B56]">
+                {isUnlimited(username) ? "Akun demo" : "Waspada · Gratis"}
+              </p>
               <p className="mt-0.5 text-sm text-[#3F4E5E]">
-                Termasuk 3 laporan gratis.
+                {isUnlimited(username)
+                  ? "Akun demo, kuota tanpa batas."
+                  : `Sisa kuota bulan ini: ${remaining("analysis", username)} cek analisis, ${remaining("emergency", username)} laporan darurat.`}
               </p>
               <Link
                 to="/premium"
                 className="mt-3 block w-full rounded-xl bg-white/80 py-2 text-center text-sm font-semibold text-[#446685] transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
               >
-                Lihat paket Premium
+                Lihat semua paket
               </Link>
             </div>
           </aside>
@@ -367,7 +414,7 @@ export default function Profile() {
                     label="Nomor telepon"
                     type="tel"
                     value={formData.telepon}
-                    onChange={set("telepon")}
+                    onChange={(value) => set("telepon")(toLocalPhone(value))}
                     icon={<PhoneIcon className="h-[18px] w-[18px]" />}
                     placeholder="08xxxxxxxxxx"
                     autoComplete="tel"
@@ -388,28 +435,37 @@ export default function Profile() {
                   placeholder="Nama jalan, nomor rumah, RT/RW"
                   autoComplete="street-address"
                 />
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <SelectField
+                    label="Provinsi"
+                    value={formData.provinsi}
+                    onChange={(value) =>
+                      setFormData((current) => ({
+                        ...current,
+                        provinsi: value,
+                        kota: value === current.provinsi ? current.kota : "",
+                      }))
+                    }
+                    options={PROVINSI}
+                    placeholder="Pilih provinsi"
+                  />
+                  <SelectField
+                    label="Kota/kabupaten"
+                    value={formData.kota}
+                    onChange={set("kota")}
+                    options={kotaDi(formData.provinsi)}
+                    placeholder={formData.provinsi ? "Pilih kota/kabupaten" : "Pilih provinsi dulu"}
+                    disabled={!formData.provinsi}
+                  />
+                </div>
+                <div className="sm:w-1/2 sm:pr-2">
                   <AuthField
                     label="Kode pos"
                     value={formData.kodePos}
-                    onChange={set("kodePos")}
-                    placeholder="Kode pos"
+                    onChange={(value) => set("kodePos")(value.replace(/\D/g, "").slice(0, 5))}
+                    placeholder="5 digit kode pos"
                     autoComplete="postal-code"
                     inputMode="numeric"
-                  />
-                  <AuthField
-                    label="Kota"
-                    value={formData.kota}
-                    onChange={set("kota")}
-                    placeholder="Kota tinggalmu"
-                    autoComplete="address-level2"
-                  />
-                  <AuthField
-                    label="Provinsi"
-                    value={formData.provinsi}
-                    onChange={set("provinsi")}
-                    placeholder="Provinsimu"
-                    autoComplete="address-level1"
                   />
                 </div>
               </div>
@@ -428,6 +484,8 @@ export default function Profile() {
                   icon={<UserIcon className="h-[18px] w-[18px]" />}
                   placeholder="Username"
                   autoComplete="username"
+                  disabled
+                  hint="Username dipakai untuk masuk dan tidak dapat diubah."
                 />
                 <AuthField
                   label="Kata sandi baru"
