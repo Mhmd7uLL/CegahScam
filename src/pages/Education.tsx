@@ -245,7 +245,7 @@ const quizBab1: QuizQuestion[] = [
 const quizBab2: QuizQuestion[] = [
   {
     robot: rChat,
-    from: "+62 857-xxxx",
+    from: "0857-xxxx-xxxx",
     prompt: "Selamat! Kamu dapat hadiah Rp2 juta. Klik link ini lalu isi OTP buat klaim.",
     options: ["Klik link, isi data", "Cek lewat aplikasi resmi", "Balas minta bukti"],
     answer: 1,

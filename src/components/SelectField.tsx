@@ -6,6 +6,8 @@ type SelectFieldProps = {
   onChange: (value: string) => void;
   options: string[];
   placeholder: string;
+  disabled?: boolean;
+  hint?: string;
 };
 
 export default function SelectField({
@@ -14,8 +16,13 @@ export default function SelectField({
   onChange,
   options,
   placeholder,
+  disabled = false,
+  hint,
 }: SelectFieldProps) {
   const id = useId();
+  const hintId = `${id}-hint`;
+  // Nilai lama yang tidak ada di daftar tetap ditampilkan supaya tidak hilang diam-diam.
+  const choices = value && !options.includes(value) ? [value, ...options] : options;
 
   return (
     <div className="space-y-1.5">
@@ -26,13 +33,15 @@ export default function SelectField({
         <select
           id={id}
           value={value}
+          disabled={disabled}
+          aria-describedby={hint ? hintId : undefined}
           onChange={(event) => onChange(event.target.value)}
-          className={`form-input appearance-none bg-white! py-2! pr-10 ${value ? "text-[#26384A]" : "text-[#94A3B8]"}`}
+          className={`form-input appearance-none bg-white! py-2! pr-10 disabled:cursor-not-allowed disabled:bg-[#F5F7FA]! ${value ? "text-[#26384A]" : "text-[#94A3B8]"}`}
         >
           <option value="" disabled>
             {placeholder}
           </option>
-          {options.map((option) => (
+          {choices.map((option) => (
             <option key={option} value={option} className="text-[#26384A]">
               {option}
             </option>
@@ -51,6 +60,11 @@ export default function SelectField({
           <path d="m6 9 6 6 6-6" />
         </svg>
       </div>
+      {hint && (
+        <p id={hintId} className="text-xs leading-relaxed text-[#7C8DA0]">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

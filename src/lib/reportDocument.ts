@@ -1,4 +1,5 @@
 import { showPdfCreated } from "../utils/popup";
+import { displayPhone } from "./phone";
 
 export type ReportContact = {
   name: string;
@@ -120,8 +121,8 @@ export function buildContactsHtml(contacts: ReportContact[]) {
   return contacts
     .map((item) => {
       const details: string[] = [];
-      if (item.phone) details.push(`Telp. ${escapeHtml(item.phone)}`);
-      if (item.whatsapp) details.push(`WhatsApp ${escapeHtml(item.whatsapp)}`);
+      if (item.phone) details.push(`Telp. ${escapeHtml(displayPhone(item.phone))}`);
+      if (item.whatsapp) details.push(`WhatsApp ${escapeHtml(displayPhone(item.whatsapp))}`);
       if (item.email) details.push(escapeHtml(item.email));
       if (item.instagram) details.push(escapeHtml(item.instagram));
       if (item.twitter) details.push(escapeHtml(item.twitter));

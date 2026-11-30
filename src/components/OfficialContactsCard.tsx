@@ -1,3 +1,5 @@
+import { displayPhone } from "../lib/phone";
+
 export type OfficialContact = {
   name: string;
   phone?: string | null;
@@ -80,7 +82,7 @@ export default function OfficialContactsCard({
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDECEC] text-[#E5484D]">
                       <PhoneIcon className="h-3 w-3" />
                     </span>
-                    <span className="wrap-break-words">{contact.phone}</span>
+                    <span className="wrap-break-words">{displayPhone(contact.phone)}</span>
                   </a>
                 )}
 
@@ -94,7 +96,7 @@ export default function OfficialContactsCard({
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7F6EF] text-[#1F7A53]">
                       <WhatsAppIcon className="h-3 w-3" />
                     </span>
-                    <span className="wrap-break-words">{contact.whatsapp}</span>
+                    <span className="wrap-break-words">{displayPhone(contact.whatsapp)}</span>
                   </a>
                 )}
 

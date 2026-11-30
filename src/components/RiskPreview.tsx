@@ -78,7 +78,7 @@ export default function RiskPreview() {
       </div>
 
       <div className="order-2 flex w-full max-w-[420px] flex-col gap-2 lg:order-none lg:col-start-1 lg:row-start-2 lg:justify-self-end lg:self-start">
-        <p className="text-[12px] font-semibold text-[#8FA9C4]">+62 812-xxxx-0917 · nomor tidak dikenal</p>
+        <p className="text-[12px] font-semibold text-[#8FA9C4]">0812-xxxx-0917 · nomor tidak dikenal</p>
         <p className="w-fit rounded-[18px] rounded-tl-md bg-white px-4 py-2.5 text-[15px] text-[#26384A] shadow-sm">
           Halo Kak, ini dari CS Program Hadiah.
         </p>
