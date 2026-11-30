@@ -3,6 +3,8 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { UserIcon } from "./AuthIcons";
 import Avatar from "./Avatar";
+import { POPUP_ROBOT, confirmPopup } from "../utils/popup";
+import { PROFILE_EVENT, greetingName } from "../lib/profile";
 
 const links = [
   { to: "/", label: "Beranda" },
@@ -14,11 +16,24 @@ const links = [
 const PROFILE_ICON = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0";
 const HISTORY_ICON = "M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4M12 7.5V12l3 2";
 const LOGOUT_ICON = "M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10";
+const PREMIUM_ICON = "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z";
 
 const accountLinks = [
   { to: "/profile", label: "Profil saya", icon: PROFILE_ICON },
   { to: "/history", label: "Riwayat", icon: HISTORY_ICON },
+  { to: "/premium", label: "Paket Premium", icon: PREMIUM_ICON },
 ];
+
+function confirmLogout() {
+  return confirmPopup({
+    robot: POPUP_ROBOT.sapa,
+    title: "Yakin mau keluar?",
+    text: "Kamu perlu masuk lagi untuk membuka analisis, laporan darurat, dan riwayatmu.",
+    confirmText: "Ya, keluar",
+    cancelText: "Batal",
+    danger: true,
+  });
+}
 
 function MenuIcon({ path }: { path: string }) {
   return (
@@ -43,6 +58,13 @@ function ProfileMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const name = username || "Pengguna";
+  const [firstName, setFirstName] = useState(() => greetingName(username));
+
+  useEffect(() => {
+    const refresh = () => setFirstName(greetingName(username));
+    window.addEventListener(PROFILE_EVENT, refresh);
+    return () => window.removeEventListener(PROFILE_EVENT, refresh);
+  }, [username]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,11 +98,27 @@ function ProfileMenu() {
         aria-expanded={open}
         aria-label={`Menu akun ${name}`}
         title={name}
-        className={`group flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-lg shadow-[#446685]/15 transition duration-200 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
-          open ? "ring-2 ring-[#47a8e4]" : ""
+        className={`group flex h-12 max-w-[230px] shrink-0 items-center gap-2.5 rounded-full bg-white/80 py-1 pl-1 pr-3.5 shadow-lg shadow-[#446685]/10 backdrop-blur-md transition duration-200 hover:bg-white hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
+          open ? "bg-white ring-2 ring-[#47a8e4]" : ""
         }`}
       >
-        <Avatar className="h-full w-full transition-transform duration-200 group-hover:scale-[1.04]" />
+        <Avatar className="h-10 w-10" />
+        <span className="hidden min-w-0 text-left leading-tight lg:block">
+          <span className="block truncate text-sm font-bold text-[#183B56]">Hai, {firstName}</span>
+          <span className="block text-[11.5px] font-medium text-[#5E83A5]">Paket Gratis</span>
+        </span>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          className={`h-4 w-4 shrink-0 text-[#5E83A5] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
 
       {open && (
@@ -99,32 +137,22 @@ function ProfileMenu() {
           <div className="mx-2 h-px bg-[#B9C8DA]/50" />
 
           <div className="mt-1.5 flex flex-col gap-0.5">
-            <NavLink
-              to="/profile"
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className={itemClass}
-            >
-              <span className="flex items-center gap-3 text-[#446685]">
-                <MenuIcon path={PROFILE_ICON} />
-                <span className="text-sm font-semibold text-[#183B56]">
-                  Profil saya
+            {accountLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className={itemClass}
+              >
+                <span className="flex items-center gap-3 text-[#446685]">
+                  <MenuIcon path={link.icon} />
+                  <span className="text-sm font-semibold text-[#183B56]">
+                    {link.label}
+                  </span>
                 </span>
-              </span>
-            </NavLink>
-            <NavLink
-              to="/history"
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className={itemClass}
-            >
-              <span className="flex items-center gap-3 text-[#446685]">
-                <MenuIcon path={HISTORY_ICON} />
-                <span className="text-sm font-semibold text-[#183B56]">
-                  Riwayat
-                </span>
-              </span>
-            </NavLink>
+              </NavLink>
+            ))}
           </div>
 
           <div className="mx-2 my-1.5 h-px bg-[#B9C8DA]/50" />
@@ -132,10 +160,11 @@ function ProfileMenu() {
           <button
             type="button"
             role="menuitem"
-            onClick={() => {
+            onClick={async () => {
+              setOpen(false);
+              if (!(await confirmLogout())) return;
               navigate("/");
               logout();
-              setOpen(false);
             }}
             className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200"
           >
@@ -297,8 +326,9 @@ export default function Navbar() {
                   ))}
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       setOpen(false);
+                      if (!(await confirmLogout())) return;
                       navigate("/");
                       logout();
                     }}
@@ -317,7 +347,7 @@ export default function Navbar() {
         <div className="hidden items-center justify-between gap-2 sm:flex lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-normal lg:gap-0">
           <NavLink
             to="/"
-            className="flex shrink-0 items-center gap-2 justify-self-start whitespace-nowrap text-base font-bold leading-none text-[#0F172A] transition-opacity hover:opacity-80 lg:ms-2 lg:text-[26px]"
+            className="flex shrink-0 items-center gap-2 justify-self-start whitespace-nowrap text-base font-bold leading-none text-[#0F172A] transition-opacity hover:opacity-80 lg:-ms-3 lg:text-[26px]"
           >
             <img
               src="/logo2.png"

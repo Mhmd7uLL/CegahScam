@@ -4,9 +4,11 @@ type AuthContextType = {
   IsLoggedIn: boolean;
   username: string | null;
   avatar: string;
+  photo: string | null;
   login: (username: string) => void;
   logout: () => void;
   setAvatar: (id: string) => void;
+  setPhoto: (dataUrl: string | null) => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -22,6 +24,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [avatar, setAvatarState] = useState(() => {
     return localStorage.getItem("avatar") ?? "jempol";
+  });
+
+  const [photo, setPhotoState] = useState<string | null>(() => {
+    return localStorage.getItem("avatarPhoto");
   });
 
   const login = (username: string) => {
@@ -43,11 +49,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const setAvatar = (id: string) => {
     localStorage.setItem("avatar", id);
     setAvatarState(id);
+    setPhoto(null);
+  };
+
+  const setPhoto = (dataUrl: string | null) => {
+    try {
+      if (dataUrl) localStorage.setItem("avatarPhoto", dataUrl);
+      else localStorage.removeItem("avatarPhoto");
+    } catch {
+      // Penyimpanan penuh: foto tetap tampil sampai halaman dimuat ulang.
+    }
+    setPhotoState(dataUrl);
   };
 
   return (
     <AuthContext.Provider
-      value={{ IsLoggedIn, username, avatar, login, logout, setAvatar }}
+      value={{ IsLoggedIn, username, avatar, photo, login, logout, setAvatar, setPhoto }}
     >
       {children}
     </AuthContext.Provider>

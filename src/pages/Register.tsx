@@ -1,19 +1,27 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import ConsentModal from "../components/ConsentModal";
 import AuthLayout from "../components/AuthLayout";
 import AuthField from "../components/AuthField";
+import SelectField from "../components/SelectField";
 import {
   AlertIcon,
   ArrowRightIcon,
   LockIcon,
+  PhoneIcon,
   UserIcon,
 } from "../components/AuthIcons";
+import { EMPTY_PROFILE, STATUS_OPTIONS, writeProfile } from "../lib/profile";
+import { POPUP_ROBOT, showPopup } from "../utils/popup";
 import google from "../assets/Icon/google.svg";
 import robot from "../assets/Robots/robot-senang.webp";
 
 export default function Register() {
+  const navigate = useNavigate();
+  const [nama, setNama] = useState("");
   const [username, setUsername] = useState("");
+  const [telepon, setTelepon] = useState("");
+  const [status, setStatus] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,24 +31,52 @@ export default function Register() {
     event.preventDefault();
 
     const trimmedUsername = username.trim();
+    const problem = !nama.trim()
+      ? "Nama lengkap wajib diisi."
+      : !trimmedUsername
+        ? "Username atau email wajib diisi."
+        : telepon.replace(/\D/g, "").length < 9
+          ? "Nomor telepon belum lengkap. Contoh: 081234567890."
+          : !status
+            ? "Pilih status kamu saat ini."
+            : password.length < 8
+              ? "Kata sandi minimal 8 karakter."
+              : password !== confirmPassword
+                ? "Konfirmasi kata sandi belum cocok."
+                : "";
 
-    if (!trimmedUsername) {
-      setError("Username atau email wajib diisi.");
-      return;
-    }
-
-    if (password.length < 8) {
-      setError("Kata sandi minimal 8 karakter.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError("Konfirmasi kata sandi belum cocok.");
+    if (problem) {
+      setError(problem);
+      void showPopup({
+        robot: POPUP_ROBOT.kaget,
+        title: "Akun belum bisa dibuat",
+        text: problem,
+        confirmText: "Perbaiki isian",
+      });
       return;
     }
 
     setError("");
     setIsConsentOpen(true);
+  };
+
+  const handleRegistered = () => {
+    const trimmedUsername = username.trim();
+    // TODO: kirim data pendaftaran ke backend di sini.
+    writeProfile(trimmedUsername, {
+      ...EMPTY_PROFILE,
+      nama: nama.trim(),
+      email: trimmedUsername.includes("@") ? trimmedUsername : "",
+      telepon: telepon.trim(),
+      status,
+    });
+    navigate("/login", { replace: true, state: { registered: trimmedUsername } });
+    void showPopup({
+      robot: POPUP_ROBOT.senang,
+      title: "Akun berhasil dibuat!",
+      text: `Selamat bergabung, ${nama.trim().split(" ")[0]}. Masuk pakai akun barumu untuk mulai memakai CegahScam.`,
+      confirmText: "Masuk sekarang",
+    });
   };
 
   return (
@@ -66,6 +102,17 @@ export default function Register() {
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
         <AuthField
+          label="Nama lengkap"
+          value={nama}
+          onChange={(value) => {
+            setNama(value);
+            if (error) setError("");
+          }}
+          placeholder="Sesuai KTP, untuk surat laporan"
+          autoComplete="name"
+        />
+
+        <AuthField
           label="Username atau email"
           value={username}
           onChange={(value) => {
@@ -76,6 +123,32 @@ export default function Register() {
           placeholder="Masukkan username atau email"
           autoComplete="username"
         />
+
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <AuthField
+            label="Nomor telepon"
+            type="tel"
+            value={telepon}
+            onChange={(value) => {
+              setTelepon(value);
+              if (error) setError("");
+            }}
+            icon={<PhoneIcon className="h-[18px] w-[18px]" />}
+            placeholder="08xxxxxxxxxx"
+            autoComplete="tel"
+            inputMode="tel"
+          />
+          <SelectField
+            label="Status"
+            value={status}
+            onChange={(value) => {
+              setStatus(value);
+              if (error) setError("");
+            }}
+            options={STATUS_OPTIONS}
+            placeholder="Pilih status"
+          />
+        </div>
 
         <AuthField
           label="Kata sandi"
@@ -153,7 +226,7 @@ export default function Register() {
         onClose={() => setIsConsentOpen(false)}
         onContinue={() => {
           setIsConsentOpen(false);
-          // TODO: kirim data pendaftaran ke backend di sini.
+          handleRegistered();
         }}
       />
     </AuthLayout>

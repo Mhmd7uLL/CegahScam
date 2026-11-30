@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { showFileError } from "../../utils/popup";
 import { useEffect, useState } from "react";
 import AnalysisHook from "../../components/AnalysisHook";
 import BackLink from "../../components/BackLink";
@@ -46,12 +47,12 @@ export default function Chat() {
     const formatValid = ["image/jpeg", "image/png", "image/webp"];
 
     if (!formatValid.includes(file.type)) {
-      alert("Format file harus JPG, PNG, atau WEBP.");
+      void showFileError("Format file harus JPG, PNG, atau WEBP.");
       return;
     }
 
     if (file.size > 15 * 1024 * 1024) {
-      alert("Ukuran file maksimal 15 MB.");
+      void showFileError("Ukuran file maksimal 15 MB.");
       return;
     }
 

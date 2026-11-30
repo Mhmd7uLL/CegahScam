@@ -25,6 +25,7 @@ import History from "./pages/History";
 import GuestOnly from "./components/GuestOnly";
 import Legal from "./pages/Legal";
 import RequireAuth from "./components/RequireAuth";
+import Premium from "./pages/Premium";
 
 function ScrollToTop() {
   const { key } = useLocation();
@@ -69,6 +70,7 @@ function App() {
           <Route path="/report/financial" element={<EmergencyReportView kind="financial" />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/history" element={<History />} />
+          <Route path="/premium" element={<Premium />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

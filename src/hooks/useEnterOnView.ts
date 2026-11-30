@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export default function useEnterOnView() {
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>(
-      "[data-stagger], [data-enter]"
+      "[data-stagger], [data-enter], [data-journey], [data-faq]"
     );
     const observer = new IntersectionObserver(
       (entries) => {

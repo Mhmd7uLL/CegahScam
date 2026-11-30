@@ -1,3 +1,5 @@
+import { showPdfCreated } from "../utils/popup";
+
 export type ReportContact = {
   name: string;
   phone?: string | null;
@@ -391,6 +393,7 @@ export function printReportDocument(options: ReportDocumentOptions): void {
   printWindow.document.write(html);
   printWindow.document.close();
   printWindow.focus();
+  void showPdfCreated();
 
   let printed = false;
   const triggerPrint = () => {

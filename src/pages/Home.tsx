@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import body1 from "../assets/Robots/robot-toa.webp";
 import body2 from "../assets/Robots/robot-kedip.webp";
@@ -8,6 +8,7 @@ import rMikir from "../assets/Robots/robot-mikir.webp";
 import rHp from "../assets/Robots/robot-hp.webp";
 import rLaptop from "../assets/Robots/robot-laptop.webp";
 import rTelepon from "../assets/Robots/robot-telepon.webp";
+import rChat from "../assets/Robots/robot-chat.webp";
 import HomeHero from "../components/HomeHero";
 import RiskPreview from "../components/RiskPreview";
 import useEnterOnView from "../hooks/useEnterOnView";
@@ -35,6 +36,45 @@ const FAQS: [string, string][] = [
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const [chatStarted, setChatStarted] = useState(false);
+  const [asked, setAsked] = useState(0);
+  const typingTimer = useRef<number | undefined>(undefined);
+  const faqRef = useRef<HTMLDivElement>(null);
+
+  function startTyping(ms: number) {
+    window.clearTimeout(typingTimer.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTyping(true);
+    typingTimer.current = window.setTimeout(() => setTyping(false), ms);
+  }
+
+  function askFAQ(index: number) {
+    if (index === openFAQ) return;
+    setOpenFAQ(index);
+    setAsked((value) => value + 1);
+    startTyping(650);
+  }
+
+  // Percakapan pertama baru dimulai saat bagian FAQ terlihat.
+  useEffect(() => {
+    const node = faqRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        setChatStarted(true);
+        startTyping(1300);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(typingTimer.current);
+    };
+  }, []);
   useEnterOnView();
 
   return (
@@ -191,8 +231,8 @@ export default function Home() {
         </div>
         <div className="mt-8 rounded-[32px] bg-white/50 px-5 py-8 shadow-md sm:rounded-[44px] sm:px-8 sm:py-10 lg:px-12">
 
-        <div className="relative mx-auto max-w-[720px] md:max-w-none">
-          <svg aria-hidden viewBox="0 0 100 140" preserveAspectRatio="none" className="absolute inset-x-0 top-0 hidden h-[140px] w-full text-[#85B6FF] md:block">
+        <div data-journey className="relative mx-auto max-w-[720px] md:max-w-none">
+          <svg aria-hidden viewBox="0 0 100 140" preserveAspectRatio="none" className="cs-journey-path absolute inset-x-0 top-0 hidden h-[140px] w-full text-[#85B6FF] md:block">
             <path
               d="M12.5 56 C 25 56, 25 136, 37.5 136 C 50 136, 50 56, 62.5 56 C 75 56, 75 136, 87.5 136"
               fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="5 7" vectorEffect="non-scaling-stroke"
@@ -202,7 +242,11 @@ export default function Home() {
             {JOURNEY.map((step, i) => {
               const flip = i % 2 === 1;
               return (
-                <li key={step.title} data-enter="up" className={flip ? "md:mt-20" : ""}>
+                <li
+                  key={step.title}
+                  style={{ "--i": i } as React.CSSProperties}
+                  className={`cs-journey-step ${flip ? "md:mt-20" : ""}`}
+                >
                   {i > 0 && (
                     <svg aria-hidden viewBox="0 0 100 20" preserveAspectRatio="none" className="h-8 w-full text-[#85B6FF] md:hidden">
                       <path
@@ -212,7 +256,7 @@ export default function Home() {
                     </svg>
                   )}
                   <div className={`flex items-center gap-4 md:flex-col md:gap-3 md:text-center ${flip ? "flex-row-reverse text-right" : ""}`}>
-                    <span className="relative shrink-0">
+                    <span className="cs-journey-bot relative shrink-0">
                       <span aria-hidden className="absolute inset-x-3 -bottom-1 h-3 rounded-[50%] bg-[#446685]/15 blur-[3px]" />
                       <img
                         src={step.img}
@@ -220,6 +264,12 @@ export default function Home() {
                         aria-hidden
                         className="relative h-24 w-24 object-contain transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-3 md:h-28 md:w-28"
                       />
+                      <span
+                        aria-hidden
+                        className={`cs-journey-num absolute top-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#F59E0B] text-[13px] font-bold text-white shadow-md ring-2 ring-white ${flip ? "-left-1 md:left-auto md:-right-1" : "-right-1"}`}
+                      >
+                        {i + 1}
+                      </span>
                     </span>
                     <span className="max-w-xs">
                       <span className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#F59E0B]">Langkah {i + 1}</span>
@@ -235,33 +285,96 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="body4-section" className="reveal w-full max-w-3xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+      <section id="body4-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
         <h2 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
           Pertanyaan yang sering diajukan
         </h2>
-        <ul data-stagger className="mt-8 flex flex-col gap-3">
-          {FAQS.map(([q, a], i) => {
-            const open = openFAQ === i;
-            return (
-              <li key={q} className="rounded-[15px] bg-white">
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  onClick={() => setOpenFAQ(open ? -1 : i)}
-                  className="flex w-full gap-4 px-5 py-3.5 text-left"
+        <p className="mx-auto mt-3 max-w-md text-center text-[14px] leading-relaxed text-[#3F4E5E] sm:text-base">
+          Ketuk salah satu pertanyaan, robot kami yang jawab.
+        </p>
+
+        <div
+          ref={faqRef}
+          data-faq
+          className="mt-6 grid items-end gap-2 lg:mt-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8"
+        >
+          <div className="cs-faq-bot relative z-10 mx-auto -mb-6 w-40 sm:w-48 lg:mb-0 lg:w-full">
+            <div key={asked} className={asked > 0 ? "cs-faq-hop" : ""}>
+              <Robot
+                src={rChat}
+                alt="Maskot CegahScam menunjuk ke percakapan"
+                motion="bob"
+                interactive
+                className="w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="cs-faq-card overflow-hidden rounded-[28px] bg-white shadow-xl shadow-[#8FA9C4]/25 sm:rounded-[36px]">
+            <div className="flex items-center gap-3 border-b border-[#E3ECF5] px-5 py-4 sm:px-7">
+              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#EAF2FF]">
+                <img src={rChat} alt="" aria-hidden className="absolute left-1/2 top-[6%] w-[150%] max-w-none -translate-x-[42%]" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-bold text-[#26384A]">Tanya CegahScam</p>
+                <p className="text-[12.5px] text-[#5E83A5]">Jawaban singkat untuk pertanyaan yang paling sering masuk</p>
+              </div>
+            </div>
+
+            <div aria-live="polite" className="flex min-h-[230px] flex-col gap-3 bg-[#F3F8FF] px-4 py-6 sm:px-7">
+              {chatStarted && (
+              <p
+                key={`q-${openFAQ}`}
+                className="cs-bubble-right max-w-[85%] self-end rounded-[20px] rounded-br-md bg-[#2b86c4] px-4 py-2.5 text-[15px] font-semibold text-white shadow-sm"
+              >
+                {FAQS[openFAQ][0]}
+              </p>
+              )}
+              {!chatStarted ? null : typing ? (
+                <span
+                  aria-label="Robot sedang mengetik"
+                  className="cs-bubble-left flex w-fit items-center gap-1.5 rounded-[20px] rounded-bl-md bg-white px-4 py-3.5 shadow-sm [animation-delay:250ms]"
                 >
-                  <span aria-hidden className="w-3 font-bold text-[#1A56DB]">{open ? "−" : "+"}</span>
-                  <span className="font-semibold text-[#1A56DB]">{q}</span>
-                </button>
-                <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                  <p className="overflow-hidden pl-12 pr-5 text-[14px] leading-relaxed text-[#3F4E5E]">
-                    <span className="block pb-4">{a}</span>
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#5E83A5]" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#85B6FF] [animation-delay:200ms]" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#ADCEFF] [animation-delay:400ms]" />
+                </span>
+              ) : (
+                <p
+                  key={`a-${openFAQ}`}
+                  className="cs-bubble-left max-w-[88%] rounded-[20px] rounded-bl-md bg-white px-4 py-3 text-[15px] leading-relaxed text-[#26384A] shadow-sm"
+                >
+                  {FAQS[openFAQ][1]}
+                </p>
+              )}
+            </div>
+
+            <div className="border-t border-[#E3ECF5] px-4 py-5 sm:px-7">
+              <p className="text-[13px] font-semibold text-[#5E83A5]">Pilih pertanyaan</p>
+              <ul data-stagger className="mt-3 flex flex-wrap gap-2">
+                {FAQS.map(([q], i) => {
+                  const active = openFAQ === i;
+                  return (
+                    <li key={q}>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => askFAQ(i)}
+                        className={`rounded-[18px] rounded-br-md border px-3.5 py-2 text-left text-[13.5px] font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30 ${
+                          active
+                            ? "border-[#2b86c4] bg-[#2b86c4] text-white"
+                            : "border-[#DCE6F2] bg-white text-[#1A56DB] hover:-translate-y-0.5 hover:border-[#85B6FF] hover:bg-[#F3F8FF]"
+                        }`}
+                      >
+                        {q}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { writeDraft } from "../../lib/draft";
+import { missingReportFields, readProfile } from "../../lib/profile";
+import { POPUP_ROBOT, showPopup } from "../../utils/popup";
 import BackLink from "../../components/BackLink";
 import EmergencyHook from "../../components/EmergencyHook";
 import Robot from "../../components/Robot";
@@ -66,7 +70,52 @@ type EmergencyReportForm = {
   namaPemilikRekening?: string;
   nominalKerugian?: string;
   bukti?: string;
+  detailKronologi?: string;
+  showInputLainnya?: boolean;
+  tindakanLainnya?: string;
 };
+
+const DRAFT_KEYS: Record<ReportKind, string> = {
+  data: "emergency-data",
+  financial: "emergency-financial",
+};
+
+// Isi ulang form dari laporan ini supaya pengguna tinggal mengedit.
+function restoreFormDraft(kind: ReportKind, form: EmergencyReportForm) {
+  const { bukti: _bukti, ...fields } = form;
+  void _bukti;
+  const base =
+    kind === "financial"
+      ? {
+          jenisBank: "",
+          kanalMedia: "",
+          tanggalKejadian: "",
+          tujuanTransaksi: [],
+          namaInstitusi: "",
+          nomorRekening: "",
+          namaPemilikRekening: "",
+          nominalKerugian: "",
+          detailKronologi: "",
+          showInputLainnya: false,
+          tindakanLainnya: "",
+        }
+      : {
+          jenisData: [],
+          tanggalKejadian: "",
+          kanalMedia: "",
+          tindakanPelaku: [],
+          detailKronologi: "",
+          statusAkses: "",
+          showInputLainnya: false,
+          tindakanLainnya: "",
+        };
+  const draft: Record<string, unknown> = { ...base };
+  for (const key of Object.keys(base)) {
+    const value = fields[key as keyof typeof fields];
+    if (value !== undefined) draft[key] = value;
+  }
+  writeDraft(DRAFT_KEYS[kind], draft);
+}
 
 const KANAL_LABEL: Record<string, string> = {
   whatsapp: "WhatsApp",
@@ -331,6 +380,8 @@ type EmergencyReportViewProps = {
 export default function EmergencyReportView({ kind }: EmergencyReportViewProps) {
   const copy = REPORT_COPY[kind];
   const location = useLocation();
+  const navigate = useNavigate();
+  const { username } = useAuth();
   const response = location.state?.result as EmergencyResult | undefined;
   const form = location.state?.form as EmergencyReportForm | undefined;
   const data = response?.result ?? response?.data ?? response;
@@ -390,6 +441,9 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
     signer: "Pelapor",
   };
 
+  const profile = readProfile(username);
+  if (profile.nama.trim()) letter.signer = profile.nama.trim();
+
   const message = [
     `*LAPORAN ${copy.label.toUpperCase()}*`,
     "",
@@ -436,7 +490,31 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
     }
   }
 
-  function handleDownloadPdf() {
+  async function handleDownloadPdf() {
+    const missing = missingReportFields(profile);
+    if (missing.length > 0) {
+      const goToProfile = await showPopup({
+        robot: POPUP_ROBOT.mikir,
+        title: "Lengkapi data dirimu dulu",
+        text: `Surat laporan mencantumkan identitas pelapor. Isi dulu: ${missing.join(", ").toLowerCase()}.`,
+        confirmText: "Lengkapi profil",
+        cancelText: "Nanti saja",
+      });
+      if (goToProfile) navigate("/profile", { state: { needReportData: true } });
+      return;
+    }
+
+    const reporterRows: ReportDetailRow[] = [
+      { label: "Nama Lengkap", value: profile.nama },
+      { label: "Nomor Telepon", value: profile.telepon },
+      ...(profile.email ? [{ label: "Email", value: profile.email }] : []),
+      ...(profile.status ? [{ label: "Status", value: profile.status }] : []),
+      {
+        label: "Alamat",
+        value: `${profile.alamat}, ${profile.kota}, ${profile.provinsi} ${profile.kodePos}`,
+      },
+    ];
+
     const now = new Date();
     const generatedDate = new Intl.DateTimeFormat("id-ID", {
       dateStyle: "long",
@@ -463,6 +541,10 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
         letter.opening,
       )}`,
       sections: [
+        {
+          title: "Identitas Pelapor",
+          html: buildDetailsHtml(reporterRows),
+        },
         ...(detailRows.length
           ? [
               {
@@ -782,6 +864,9 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
           <p>Data laporan tidak cocok? Kamu bisa memperbaiki isian dari awal.</p>
           <Link
             to={copy.formPath}
+            onClick={() => {
+              if (form) restoreFormDraft(kind, form);
+            }}
             className="rounded-full bg-white px-4 py-2 font-bold text-[#5E83A5] shadow-md transition hover:-translate-y-0.5 hover:bg-[#5E83A5] hover:text-white"
           >
             Perbaiki Laporan

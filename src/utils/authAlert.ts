@@ -1,37 +1,12 @@
-import Swal from "sweetalert2";
-import robot from "../assets/Robots/robot-gembok.webp";
+import { POPUP_ROBOT, showPopup } from "./popup";
 
-export const showLoginAlert = async (): Promise<boolean> => {
-  const result = await Swal.fire({
-    html: `
-      <div class="cs-login-art" aria-hidden="true">
-        <img src="${robot}" alt="" draggable="false" />
-      </div>
-      <h2 id="cs-login-title" class="cs-login-title">Masuk dulu, yuk</h2>
-      <p class="cs-login-text">
-        Analisis dan laporan darurat khusus untuk pengguna yang sudah masuk.
-        Semua hasilnya otomatis tersimpan di Riwayat akunmu.
-      </p>
-    `,
-    footer: `<span>Belum punya akun? <a href="/register">Daftar gratis</a></span>`,
-    showCancelButton: true,
-    confirmButtonText: "Masuk sekarang",
-    cancelButtonText: "Nanti saja",
-    reverseButtons: true,
-    buttonsStyling: false,
-    showCloseButton: true,
-    closeButtonAriaLabel: "Tutup",
-    customClass: {
-      popup: "cs-swal cs-login",
-      htmlContainer: "cs-login-body",
-      actions: "cs-swal-actions",
-      confirmButton: "cs-swal-confirm",
-      cancelButton: "cs-swal-cancel",
-      footer: "cs-login-footer",
-      closeButton: "cs-login-close",
-    },
-    didOpen: (popup) => popup.setAttribute("aria-labelledby", "cs-login-title"),
+export const showLoginAlert = (): Promise<boolean> =>
+  showPopup({
+    robot: POPUP_ROBOT.gembok,
+    title: "Masuk dulu, yuk",
+    text: "Analisis dan laporan darurat khusus untuk pengguna yang sudah masuk. Semua hasilnya otomatis tersimpan di Riwayat akunmu.",
+    confirmText: "Masuk sekarang",
+    cancelText: "Nanti saja",
+    closeButton: true,
+    footerHtml: `<span>Belum punya akun? <a href="/register">Daftar gratis</a></span>`,
   });
-
-  return result.isConfirmed;
-};

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import BackLink from "../components/BackLink";
+import robotTidur from "../assets/Robots/robot-tidur.webp";
 import {
   DEMO_USERNAME,
   dummyAnalysisHistory,
@@ -252,7 +253,13 @@ export default function History() {
           </div>
 
           {rows.length === 0 && (
-            <div className="flex flex-col items-center px-6 py-14 text-center sm:py-20">
+            <div className="flex flex-col items-center px-6 pb-14 pt-10 text-center sm:pb-20 sm:pt-12">
+              <img
+                src={robotTidur}
+                alt=""
+                aria-hidden="true"
+                className="mb-4 h-32 w-auto object-contain sm:h-36"
+              />
               <p className="text-lg font-bold text-[#446685]">{current.emptyTitle}</p>
               <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#3F4E5E]">
                 {current.emptyText}

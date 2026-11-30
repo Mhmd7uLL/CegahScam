@@ -11,15 +11,21 @@ import {
 } from "../components/AuthIcons";
 import google from "../assets/Icon/google.svg";
 import robot from "../assets/Robots/robot-gembok.webp";
+import { readProfile } from "../lib/profile";
+import { POPUP_ROBOT, showPopup } from "../utils/popup";
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const routeState = location.state as { from?: string; needLogin?: boolean } | null;
+  const routeState = location.state as {
+    from?: string;
+    needLogin?: boolean;
+    registered?: string;
+  } | null;
   const redirectTo = routeState?.from ?? "/";
   const { login } = useAuth();
 
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(routeState?.registered ?? "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
@@ -28,18 +34,36 @@ export default function Login() {
 
     const trimmedUsername = username.trim();
 
+    const showFailed = (message: string) => {
+      setError(message);
+      void showPopup({
+        robot: POPUP_ROBOT.kaget,
+        title: "Gagal masuk",
+        text: message,
+        confirmText: "Coba lagi",
+      });
+    };
+
     if (!trimmedUsername || !password) {
-      setError("Username dan kata sandi wajib diisi.");
+      showFailed("Username dan kata sandi wajib diisi.");
       return;
     }
 
     if (trimmedUsername === "admin@123" && password === "123") {
       login(trimmedUsername);
       navigate(redirectTo, { replace: true });
+      const nama = readProfile(trimmedUsername).nama.trim().split(" ")[0];
+      void showPopup({
+        robot: POPUP_ROBOT.jempol,
+        title: "Berhasil masuk!",
+        text: `Selamat datang${nama ? `, ${nama}` : ""}. Riwayat analisis dan laporanmu siap dibuka.`,
+        confirmText: "Mulai",
+        autoCloseMs: 3000,
+      });
       return;
     }
 
-    setError("Username atau password salah. Periksa kembali lalu coba lagi.");
+    showFailed("Username atau kata sandi salah. Periksa kembali lalu coba lagi.");
   };
 
   return (

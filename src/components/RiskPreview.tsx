@@ -39,10 +39,10 @@ export default function RiskPreview() {
         observer.disconnect();
         if (reduced) return setStage("score");
         setStage("scan");
-        timers.push(window.setTimeout(() => setStage("flag"), 1400));
-        timers.push(window.setTimeout(() => setStage("score"), 2300));
+        timers.push(window.setTimeout(() => setStage("flag"), 650));
+        timers.push(window.setTimeout(() => setStage("score"), 1050));
       },
-      { threshold: 0.4 }
+      { threshold: 0.2 }
     );
     observer.observe(node);
     return () => {
@@ -68,12 +68,12 @@ export default function RiskPreview() {
           src={kaget}
           alt=""
           aria-hidden
-          className={`absolute -right-[min(110px,calc(50vw-85px))] bottom-2 z-0 w-44 transition duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
+          className={`absolute -right-[min(110px,calc(50vw-85px))] bottom-2 z-0 w-44 transition duration-500 ease-[cubic-bezier(0.3,1.4,0.5,1)] sm:-right-20 sm:w-40 lg:-left-28 lg:right-auto lg:w-52 ${
             flagged ? "translate-x-0 rotate-6 opacity-100 lg:-rotate-6" : "-translate-x-12 opacity-0 lg:translate-x-16"
           }`}
         />
         <div className="relative z-10 w-[240px] sm:w-[260px]">
-          <RiskGauge value={scored ? SAMPLE_SCORE : 0} size={260} colors={["#FBD38D", "#F59E0B"]} />
+          <RiskGauge value={scored ? SAMPLE_SCORE : 0} size={260} duration={900} colors={["#FBD38D", "#F59E0B"]} />
         </div>
       </div>
 

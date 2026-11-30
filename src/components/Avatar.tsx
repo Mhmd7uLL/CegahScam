@@ -9,7 +9,24 @@ export default function Avatar({
   className: string;
   variant?: AvatarId;
 }) {
-  const { avatar } = useAuth();
+  const { avatar, photo } = useAuth();
+
+  if (photo && !variant) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`relative block shrink-0 overflow-hidden rounded-full bg-[#DCE9FF] ${className}`}
+      >
+        <img
+          src={photo}
+          alt=""
+          draggable={false}
+          className="h-full w-full select-none object-cover"
+        />
+      </span>
+    );
+  }
+
   const option = AVATARS.find((item) => item.id === (variant ?? avatar)) ?? AVATARS[0];
 
   return (

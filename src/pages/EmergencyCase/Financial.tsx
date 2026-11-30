@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { showFileError } from "../../utils/popup";
 import { useEffect, useState } from "react";
 import BackLink from "../../components/BackLink";
 import DraftRestoredNotice from "../../components/DraftRestoredNotice";
@@ -111,12 +112,12 @@ export default function Financial() {
     const formatValid = ["image/jpeg", "image/png", "image/webp"];
 
     if (!formatValid.includes(file.type)) {
-      alert("Format file harus JPG, PNG, atau WEBP.");
+      void showFileError("Format file harus JPG, PNG, atau WEBP.");
       return;
     }
 
     if (file.size > 15 * 1024 * 1024) {
-      alert("Ukuran file maksimal 15 MB.");
+      void showFileError("Ukuran file maksimal 15 MB.");
       return;
     }
 
@@ -204,7 +205,7 @@ export default function Financial() {
     if (!response.ok) {
       throw new Error(data.message || "Terjadi kesalahan saat mengirim laporan.");
     }
-    clearDraft(DRAFT_KEY);
+    // Draft sengaja tidak dihapus: saat "Perbaiki Laporan", isian lama tetap ada untuk diedit.
     navigate("/report/financial", {
       state: {
         result: data,
@@ -217,6 +218,9 @@ export default function Financial() {
           nomorRekening,
           namaPemilikRekening,
           nominalKerugian,
+          detailKronologi,
+          showInputLainnya,
+          tindakanLainnya,
           bukti: fileBukti.name,
         },
       },

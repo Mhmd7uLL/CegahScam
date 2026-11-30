@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { showFileError } from "../../utils/popup";
 import { useNavigate } from "react-router-dom";
 import BackLink from "../../components/BackLink";
 import DraftRestoredNotice from "../../components/DraftRestoredNotice";
@@ -103,12 +104,12 @@ export default function DataBreach() {
     const formatValid = ["image/jpeg", "image/png", "image/webp"];
 
     if (!formatValid.includes(file.type)) {
-      alert("Format file harus JPG, PNG, atau WEBP.");
+      void showFileError("Format file harus JPG, PNG, atau WEBP.");
       return;
     }
 
     if (file.size > 50 * 1024 * 1024) {
-      alert("Ukuran file maksimal 50 MB.");
+      void showFileError("Ukuran file maksimal 50 MB.");
       return;
     }
 
@@ -165,7 +166,7 @@ export default function DataBreach() {
       if (!res.ok) {
         throw new Error(data.message || "Terjadi kesalahan saat mengirim laporan.");
       }
-      clearDraft(DRAFT_KEY);
+      // Draft sengaja tidak dihapus: saat "Perbaiki Laporan", isian lama tetap ada untuk diedit.
       navigate("/report/data", {
         state: {
           result: data,
@@ -175,6 +176,9 @@ export default function DataBreach() {
             kanalMedia,
             tindakanPelaku,
             statusAkses,
+            detailKronologi,
+            showInputLainnya,
+            tindakanLainnya,
             bukti: fileBukti.name,
           },
         },
