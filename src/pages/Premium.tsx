@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import BackLink from "../components/BackLink";
 import perisai from "../assets/Robots/robot-perisai.webp";
 import usePageTitle from "../hooks/usePageTitle";
@@ -22,10 +23,10 @@ const TOPUP_FEATURES = [
 ];
 
 const PREMIUM_FEATURES = [
-  "100 cek analisis setiap bulan",
-  "Laporan darurat tanpa batas",
+  "100 cek analisis setiap bulan, cukup untuk 3 cek sehari",
+  "Laporan darurat tanpa batas, saat kamu paling membutuhkannya",
   "Semua fitur Waspada tetap termasuk",
-  "Batalkan kapan saja, tanpa biaya tambahan",
+  "Bisa dibatalkan kapan saja, tanpa biaya tambahan",
 ];
 
 const PRICES: Record<Billing, { price: string; note: string; value: string }> = {
@@ -77,11 +78,15 @@ export default function Premium() {
           <BackLink to="/" label="Beranda" />
         </div>
         <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
-          Paket CegahScam
+          Pilih perlindungan yang pas untukmu
         </h1>
-        <p className="mx-auto mt-2 max-w-lg text-center text-sm text-[#3F4E5E] sm:text-[15px]">
-          Mulai gratis dengan Waspada. Tambah kuota dengan Siaga saat perlu, atau berlangganan
-          Perisai jika kamu rutin memeriksa pesan dan nomor yang mencurigakan.
+        <p className="mx-auto mt-2 max-w-xl text-balance text-center text-sm leading-relaxed text-[#3F4E5E] sm:text-[15px]">
+          Semua orang bisa mulai gratis. Kalau pesan dan telepon mencurigakan sering mampir ke
+          ponselmu, Perisai memastikan kamu tetap bisa memeriksanya sebelum terlanjur percaya.
+        </p>
+        <p className="mx-auto mt-5 w-fit max-w-full rounded-xl bg-[#EAF2FF] px-4 py-2.5 text-center text-sm text-[#1F4E79]">
+          Siaga dan Perisai sedang kami siapkan. Sambil menunggu, Waspada sudah bisa kamu pakai
+          gratis.
         </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-[1fr_1fr_1.15fr] md:items-stretch lg:mt-10">
@@ -89,7 +94,7 @@ export default function Premium() {
           <section className="flex flex-col rounded-[28px] bg-white/60 px-6 py-7 shadow-md sm:px-7">
             <p className="text-[13px] font-semibold text-[#5E83A5]">Gratis</p>
             <h2 className="mt-1 text-xl font-bold text-[#183B56]">Waspada</h2>
-            <p className="mt-1 text-sm text-[#3F4E5E]">Perlindungan dasar untuk cek sesekali.</p>
+            <p className="mt-1 text-sm text-[#3F4E5E]">Cukup untuk memeriksa pesan yang sesekali bikin ragu.</p>
             <p className="mt-5 text-[28px] font-bold leading-none text-[#183B56]">Rp0</p>
             <p className="mt-2 text-[13px] text-[#5E83A5]">Kuota diperbarui setiap tanggal 1</p>
             <ul className="mt-6 flex flex-col gap-3 text-sm text-[#26384A]">
@@ -100,16 +105,25 @@ export default function Premium() {
                 </li>
               ))}
             </ul>
-            <p className="mt-auto pt-7 text-center text-sm font-semibold text-[#5E83A5]">
-              {IsLoggedIn ? "Paket kamu sekarang" : "Langsung aktif setelah daftar"}
-            </p>
+            <div className="mt-auto pt-7">
+              {IsLoggedIn ? (
+                <p className="text-center text-sm font-semibold text-[#5E83A5]">Paket kamu sekarang</p>
+              ) : (
+                <Link
+                  to="/register"
+                  className="block w-full rounded-2xl bg-[#2b86c4] py-3 text-center text-sm font-semibold text-white transition hover:bg-[#1f6fa8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
+                >
+                  Daftar gratis
+                </Link>
+              )}
+            </div>
           </section>
 
           {/* Isi ulang */}
           <section className="flex flex-col rounded-[28px] bg-white px-6 py-7 shadow-md sm:px-7">
             <p className="text-[13px] font-semibold text-[#5E83A5]">Isi Ulang</p>
             <h2 className="mt-1 text-xl font-bold text-[#183B56]">Siaga</h2>
-            <p className="mt-1 text-sm text-[#3F4E5E]">Tambahan kuota saat dibutuhkan di tengah bulan.</p>
+            <p className="mt-1 text-sm text-[#3F4E5E]">Kuota habis saat ada pesan mencurigakan? Tambah tanpa harus berlangganan.</p>
             <p className="mt-5 text-[28px] font-bold leading-none text-[#183B56]">
               Rp5.000
               <span className="ml-1.5 text-sm font-medium text-[#5E83A5]">sekali beli</span>
@@ -139,7 +153,7 @@ export default function Premium() {
             <p className="text-[13px] font-semibold text-[#2b86c4]">Premium</p>
             <h2 className="mt-1 text-xl font-bold text-[#183B56]">Perisai</h2>
             <p className="mt-1 max-w-[65%] text-sm text-[#3F4E5E]">
-              Sering menerima pesan atau telepon mencurigakan.
+              Untuk kamu yang sering jadi sasaran pesan dan telepon penipu.
             </p>
 
             <div
@@ -189,7 +203,8 @@ export default function Premium() {
         </div>
 
         <p className="mt-5 text-center text-xs text-[#5E83A5]">
-          Pembayaran belum dibuka. Harga dan isi paket dapat berubah sebelum peluncuran.
+          Pembayaran belum dibuka, jadi belum ada tagihan apa pun. Harga dan isi paket bisa berubah
+          saat peluncuran.
         </p>
 
       </div>
