@@ -14,7 +14,7 @@ export default function HomeHero() {
   return (
     <section
       id="Hero-section"
-      className="relative w-full max-w-[1160px] lg:flex lg:min-h-[calc(100dvh-9rem)] lg:flex-col lg:justify-center"
+      className="relative w-full max-w-[1160px]"
     >
       <div className="relative grid w-full gap-4 overflow-hidden rounded-[32px] bg-white/50 px-5 py-10 shadow-md sm:rounded-[44px] sm:px-10 lg:min-h-[480px] lg:grid-cols-2 lg:items-center lg:gap-4 lg:px-16 lg:py-6">
         <div className="relative z-10 order-2 text-center lg:order-none lg:text-left">

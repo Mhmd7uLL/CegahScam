@@ -324,7 +324,7 @@ export default function Education() {
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <section
           id="hero-section"
-          className="flex min-h-[calc(100svh-7rem)] items-stretch justify-center lg:items-center lg:min-h-[calc(100dvh_-_12rem)]"
+          className="flex min-h-[calc(100svh-7rem)] items-stretch justify-center lg:min-h-0 lg:items-center"
         >
           <div className="relative grid w-full content-evenly gap-6 rounded-[32px] bg-white/50 px-5 py-10 shadow-md sm:gap-8 sm:rounded-[44px] sm:px-10 lg:min-h-[480px] lg:grid-cols-[1fr_auto] lg:content-center lg:items-center lg:gap-x-10 lg:gap-y-6 lg:py-8 lg:ps-16 lg:pr-14 xl:ps-24">
             <div className="order-2 text-center lg:col-start-1 lg:row-start-1 lg:text-left">

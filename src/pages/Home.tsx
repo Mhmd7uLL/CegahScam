@@ -78,16 +78,16 @@ export default function Home() {
   useEnterOnView();
 
   return (
-    <div className="flex w-full flex-col items-center gap-14 overflow-x-clip px-5 pb-20 pt-24 sm:gap-20 lg:pt-28">
+    <div className="flex w-full flex-col items-center gap-16 overflow-x-clip px-5 pb-20 pt-24 sm:gap-20 lg:gap-24 lg:pt-28">
       <HomeHero />
 
-      <section id="preview-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+      <section id="preview-section" className="reveal w-full max-w-6xl">
         <RiskPreview />
       </section>
 
       <section
         id="body1-section"
-        className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center"
+        className="reveal w-full max-w-6xl"
       >
         <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <div data-enter="up" className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:gap-6 lg:text-left">
@@ -153,7 +153,7 @@ export default function Home() {
 
       <div
         id="body3-section"
-        className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center"
+        className="reveal w-full max-w-6xl"
       >
         <div className="flex flex-col gap-8 lg:gap-10">
           <h1 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px] lg:mb-4">
@@ -219,7 +219,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section id="why-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+      <section id="why-section" className="reveal w-full max-w-6xl">
         <div className="text-center">
           <h2 className="text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
             Kenapa CegahScam?
@@ -285,7 +285,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="body4-section" className="reveal w-full max-w-6xl lg:flex lg:min-h-[calc(100dvh-7rem)] lg:flex-col lg:justify-center">
+      <section id="body4-section" className="reveal w-full max-w-6xl">
         <h2 className="text-center text-[26px] font-bold leading-tight text-[#446685] sm:text-[32px] lg:text-[40px]">
           Pertanyaan yang sering diajukan
         </h2>

@@ -10,7 +10,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="mt-16 w-full bg-linear-to-r from-[#E5EAF3] to-[#C8D4E7] text-[#26384A] lg:mt-24">
+    <footer className="mt-auto w-full bg-linear-to-r from-[#E5EAF3] to-[#C8D4E7] text-[#26384A]">
       <div className="mx-auto w-full max-w-[1080px] px-5 py-8 sm:px-6 lg:py-10">
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
           <div className="flex flex-col items-center gap-1.5 sm:items-start">
