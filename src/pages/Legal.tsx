@@ -132,7 +132,7 @@ export default function Legal({ doc }: LegalPageProps) {
           <div className="mt-8 flex justify-center">
             <Link
               to="/register"
-              className="rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+              className="rounded-2xl bg-[#2b86c4] px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
             >
               Lanjut daftar
             </Link>

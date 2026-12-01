@@ -158,7 +158,7 @@ export default function Phone() {
           <button 
           type="submit" 
           disabled={loading}
-          className="form-submit disabled:cursor-not-allowed disabled:bg-[#5E83A5]/50">
+          className="form-submit disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60">
             {loading ? (
             <>
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />

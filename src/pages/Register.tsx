@@ -190,7 +190,7 @@ export default function Register() {
 
         <button
           type="submit"
-          className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#47a8e4] py-2.5 text-[15px] font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+          className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2b86c4] py-2.5 text-[15px] font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
         >
           Buat Akun
           <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -205,7 +205,7 @@ export default function Register() {
 
       <button
         type="button"
-        className="flex w-full items-center justify-center gap-3 rounded-2xl border border-[#B9C8DA] bg-white py-2.5 text-[15px] font-semibold text-[#446685] transition duration-200 hover:bg-[#F5F7FA] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/20"
+        className="flex w-full items-center justify-center gap-3 rounded-2xl border border-[#B9C8DA] bg-white py-2.5 text-[15px] font-semibold text-[#2b86c4] transition duration-200 hover:bg-[#EAF6FD] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/20"
       >
         <img src={google} alt="" className="h-5 w-5" />
         Daftar dengan Google

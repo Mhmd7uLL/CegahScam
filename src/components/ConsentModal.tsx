@@ -122,7 +122,7 @@ export default function ConsentModal({
             type="button"
             onClick={onContinue}
             disabled={!agree}
-            className="w-full rounded-2xl bg-[#47a8e4] py-3 font-semibold text-white shadow-lg transition duration-200 hover:enabled:-translate-y-0.5 hover:enabled:bg-[#85B6FF] disabled:cursor-not-allowed disabled:bg-[#B9C8DA] disabled:shadow-none"
+            className="w-full rounded-2xl bg-[#2b86c4] py-3 font-semibold text-white shadow-lg transition duration-200 hover:enabled:-translate-y-0.5 hover:enabled:bg-[#47a8e4] disabled:cursor-not-allowed disabled:bg-[#B9C8DA] disabled:shadow-none"
           >
             Setuju dan buat akun
           </button>

@@ -37,13 +37,13 @@
     @apply mt-6! flex! w-full! flex-col-reverse gap-2.5! sm:flex-row;
   }
   .cs-pop-confirm {
-    @apply flex-1 cursor-pointer rounded-2xl bg-[#2b86c4] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition duration-200 hover:bg-[#1f6fa8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30;
+    @apply flex-1 cursor-pointer rounded-2xl bg-[#2b86c4] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition duration-200 hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30;
   }
   .cs-pop-confirm.is-danger {
     @apply bg-red-600 hover:bg-red-700 focus-visible:ring-red-200;
   }
   .cs-pop-cancel {
-    @apply flex-1 cursor-pointer rounded-2xl border border-[#B9C8DA] bg-white px-5 py-2.5 text-sm font-semibold text-[#446685] transition duration-200 hover:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/20;
+    @apply flex-1 cursor-pointer rounded-2xl border border-[#B9C8DA] bg-white px-5 py-2.5 text-sm font-semibold text-[#2b86c4] transition duration-200 hover:bg-[#EAF6FD] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/20;
   }
   .cs-pop-footer {
     @apply mx-0! mt-5! border-t! border-[#E3EBF4]! px-0! pt-4! pb-0! text-[13px]! text-[#667085]!;
@@ -109,7 +109,7 @@
   }
 
   .form-submit {
-    @apply mx-auto mt-2 mb-4 w-full max-w-[300px] rounded-full bg-white py-2.5 text-center font-bold text-[#5E83A5] shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#5E83A5] hover:text-white;
+    @apply mx-auto mt-2 mb-4 w-full max-w-[300px] rounded-2xl bg-white py-2.5 text-center font-semibold text-[#2b86c4] shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD];
   }
 }
 

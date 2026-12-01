@@ -289,7 +289,7 @@ export default function Navbar() {
                   <NavLink
                     to="/login"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#2b86c4] px-4 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#1f6fa8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
+                    className="flex items-center justify-center gap-2 rounded-2xl bg-[#2b86c4] px-4 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
                   >
                     <UserIcon className="h-4 w-4" />
                     Masuk

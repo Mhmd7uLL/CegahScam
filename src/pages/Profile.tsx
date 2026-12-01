@@ -297,7 +297,7 @@ export default function Profile() {
                   <button
                     type="button"
                     onClick={() => fileRef.current?.click()}
-                    className="flex-1 rounded-xl bg-[#2b86c4] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#1f6fa8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
+                    className="flex-1 rounded-2xl bg-[#2b86c4] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
                   >
                     Unggah foto
                   </button>
@@ -350,7 +350,7 @@ export default function Profile() {
             <div className="mt-6 flex w-full flex-col gap-2.5">
               <Link
                 to="/history"
-                className="rounded-2xl bg-white py-2.5 text-sm font-semibold text-[#446685] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#F5F7FA] hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+                className="rounded-2xl bg-white py-2.5 text-sm font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
               >
                 Lihat riwayat
               </Link>
@@ -377,7 +377,7 @@ export default function Profile() {
               </p>
               <Link
                 to="/premium"
-                className="mt-3 block w-full rounded-xl bg-white/80 py-2 text-center text-sm font-semibold text-[#446685] transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+                className="mt-3 block w-full rounded-2xl bg-white py-2 text-center text-sm font-semibold text-[#2b86c4] transition hover:bg-[#EAF6FD] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
               >
                 Lihat semua paket
               </Link>
@@ -502,7 +502,7 @@ export default function Profile() {
             <button
               type="submit"
               disabled={!isChanged}
-              className="w-full self-end rounded-2xl bg-[#47a8e4] px-8 py-3 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#B9C8DA] disabled:shadow-none sm:w-auto"
+              className="w-full self-end rounded-2xl bg-[#2b86c4] px-8 py-3 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#B9C8DA] disabled:shadow-none sm:w-auto"
             >
               Simpan perubahan
             </button>

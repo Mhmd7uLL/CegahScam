@@ -179,7 +179,7 @@ export default function Home() {
 
                 <Link
                   to="/analysis"
-                  className="w-35 rounded-[40px] bg-[#47a8e4] py-2 text-center font-bold text-white transition duration-200 hover:bg-[#85B6FF]"
+                  className="w-35 rounded-2xl bg-[#2b86c4] py-2 text-center font-semibold text-white transition duration-200 hover:bg-[#47a8e4]"
                 >
                   Analisis
                 </Link>
@@ -209,7 +209,7 @@ export default function Home() {
 
                 <Link
                   to="/education"
-                  className="w-35 rounded-[40px] bg-[#47a8e4] py-2 text-center font-bold text-white transition duration-200 hover:bg-[#85B6FF]"
+                  className="w-35 rounded-2xl bg-[#2b86c4] py-2 text-center font-semibold text-white transition duration-200 hover:bg-[#47a8e4]"
                 >
                   Edukasi
                 </Link>

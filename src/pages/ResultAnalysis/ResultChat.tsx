@@ -147,7 +147,7 @@ export default function ResultChat() {
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1F3A5F] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-sm shadow-[#8FA9C4]/20 transition hover:bg-[#172C49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB]/40"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#2b86c4] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-sm shadow-[#8FA9C4]/20 transition hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A56DB]/40"
           >
             <svg
               viewBox="0 0 24 24"
@@ -291,14 +291,14 @@ export default function ResultChat() {
             <button
               type="button"
               onClick={() => navigate("/emergency/data")}
-              className="rounded-full bg-[#5E83A5] px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#4D7090]"
+              className="rounded-2xl bg-[#2b86c4] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#47a8e4]"
             >
               Data saya bocor
             </button>
             <button
               type="button"
               onClick={() => navigate("/emergency/financial")}
-              className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#5E83A5] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#5E83A5] hover:text-white"
+              className="rounded-2xl bg-white px-5 py-2.5 text-sm font-semibold text-[#2b86c4] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#EAF6FD]"
             >
               Saya kehilangan uang
             </button>

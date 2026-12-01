@@ -706,7 +706,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="rounded-full bg-[#ADCEFF] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#85B6FF]"
+                  className="rounded-2xl bg-[#2b86c4] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#47a8e4]"
                 >
                   Unduh PDF
                 </button>
@@ -729,7 +729,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="rounded-full border border-[#C8D6E3] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#52789A] transition hover:bg-[#EAF2FA]"
+                className="rounded-2xl border border-[#C8D6E3] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#2b86c4] transition hover:bg-[#EAF6FD]"
               >
                 {copied ? "Tersalin!" : "Salin"}
               </button>
@@ -826,7 +826,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
                   href={contactLink}
                   target={contactIsChat ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="mt-auto rounded-full bg-[#5E83A5] px-4 py-2 text-center text-[13px] font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#4D7090]"
+                  className="mt-auto rounded-2xl bg-[#2b86c4] px-4 py-2 text-center text-[13px] font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#47a8e4]"
                 >
                   Hubungi
                 </a>
@@ -869,7 +869,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
               if (form) restoreFormDraft(kind, form);
               markRevision(DRAFT_KEYS[kind]);
             }}
-            className="rounded-full bg-white px-4 py-2 font-bold text-[#5E83A5] shadow-md transition hover:-translate-y-0.5 hover:bg-[#5E83A5] hover:text-white"
+            className="rounded-2xl bg-white px-4 py-2 font-semibold text-[#2b86c4] shadow-md transition hover:-translate-y-0.5 hover:bg-[#EAF6FD]"
           >
             Perbaiki Laporan
           </Link>

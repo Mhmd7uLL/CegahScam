@@ -111,7 +111,7 @@ export default function Premium() {
               ) : (
                 <Link
                   to="/register"
-                  className="block w-full rounded-2xl bg-[#2b86c4] py-3 text-center text-sm font-semibold text-white transition hover:bg-[#1f6fa8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
+                  className="block w-full rounded-2xl bg-[#2b86c4] py-3 text-center text-sm font-semibold text-white transition hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/30"
                 >
                   Daftar gratis
                 </Link>

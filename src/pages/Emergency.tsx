@@ -93,7 +93,7 @@ export default function Emergency() {
               </p>
               <button
                 onClick={() => handleEmergency("/emergency/data")}
-                className="whitespace-nowrap rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#1A56DB] sm:text-base transition hover:bg-[#5E83A5] hover:text-white"
+                className="whitespace-nowrap rounded-2xl bg-white px-6 py-2.5 text-sm font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50 sm:text-base"
               >
                 Selanjutnya
               </button>
@@ -113,7 +113,7 @@ export default function Emergency() {
               </p>
               <button
                 onClick={() => handleEmergency("/emergency/financial")}
-                className="whitespace-nowrap rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#1A56DB] sm:text-base transition hover:bg-[#5E83A5] hover:text-white"
+                className="whitespace-nowrap rounded-2xl bg-white px-6 py-2.5 text-sm font-semibold text-[#2b86c4] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#EAF6FD] hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50 sm:text-base"
               >
                 Selanjutnya
               </button>

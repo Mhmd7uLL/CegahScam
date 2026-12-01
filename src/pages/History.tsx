@@ -72,7 +72,7 @@ function ViewLink({ to, state, label }: { to: string; state: unknown; label: str
       to={to}
       state={state}
       aria-label={label}
-      className="inline-block rounded-xl bg-[#47a8e4] px-4 py-1.5 text-xs font-semibold text-white transition duration-200 hover:bg-[#85B6FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+      className="inline-block rounded-2xl bg-[#2b86c4] px-4 py-1.5 text-xs font-semibold text-white transition duration-200 hover:bg-[#47a8e4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
     >
       Lihat
     </Link>
@@ -277,7 +277,7 @@ export default function History() {
               </p>
               <Link
                 to={current.cta.to}
-                className="mt-6 rounded-2xl bg-[#47a8e4] px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#85B6FF] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
+                className="mt-6 rounded-2xl bg-[#2b86c4] px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#47a8e4] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/25"
               >
                 {current.cta.label}
               </Link>
