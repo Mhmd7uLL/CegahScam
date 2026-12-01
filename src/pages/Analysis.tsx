@@ -124,7 +124,7 @@ export default function Analysis() {
                 </p>
                 <button
                   onClick={() => handleAnalytic(option.path)}
-                  className="whitespace-nowrap rounded-full bg-[#eff5fa] px-5 py-2 text-sm text-[#2e4a5c] transition hover:bg-[#5E83A5] hover:text-white sm:text-base"
+                  className="whitespace-nowrap rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#1A56DB] transition hover:bg-[#5E83A5] hover:text-white sm:text-base"
                 >
                   Selanjutnya
                 </button>
