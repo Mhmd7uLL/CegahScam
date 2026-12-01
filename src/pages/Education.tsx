@@ -486,17 +486,22 @@ export default function Education() {
               })}
             </div>
 
-            <div key={activeChat} className="cs-swap mt-6 grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start md:gap-8">
+            <div key={activeChat} className="cs-swap mt-6 grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-stretch md:gap-8">
               <button
                 type="button"
                 onClick={() => setZoomOpen(true)}
                 aria-label={`Perbesar contoh chat: ${chatExamples[activeChat].title}`}
-                className="group relative mx-auto block w-full max-w-[520px] cursor-zoom-in overflow-hidden rounded-2xl shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/40"
+                className="group relative mx-auto block w-full max-w-[520px] cursor-zoom-in overflow-hidden rounded-2xl bg-[#1F262B] shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/40 md:h-full md:min-h-[340px]"
               >
                 <img
                   src={chatExamples[activeChat].image}
                   alt=""
-                  className="h-auto w-full transition duration-300 group-hover:scale-[1.02]"
+                  className="h-auto w-full transition duration-300 group-hover:scale-[1.02] md:absolute md:inset-0 md:h-full md:object-cover md:object-top"
+                />
+                {/* Di layar lebar foto mengikuti tinggi penjelasan; sisanya terlihat saat diperbesar. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-20 bg-linear-to-t from-[#1F262B] to-transparent md:block"
                 />
                 <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-[#1F4E79] shadow-md">
                   <svg
