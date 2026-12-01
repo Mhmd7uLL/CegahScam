@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import ImageLightbox from "../components/ImageLightbox";
 
-import foto1 from "../assets/Education/carousel/carousel1.webp";
-import foto2 from "../assets/Education/carousel/carousel2.webp";
-import foto3 from "../assets/Education/carousel/carousel3.webp";
-import foto4 from "../assets/Education/carousel/carousel4.webp";
+import foto1 from "../assets/Education/carousel/chat1.webp";
+import foto2 from "../assets/Education/carousel/chat2.webp";
+import foto3 from "../assets/Education/carousel/chat3.webp";
+import foto4 from "../assets/Education/carousel/chat4.webp";
 import heroRobot from "../assets/Robots/robot-baca.webp";
 import eduRobot from "../assets/Robots/robot-senang.webp";
 import robotModus from "../assets/Robots/robot-detektif.webp";
@@ -310,6 +311,7 @@ const quizBab3: QuizQuestion[] = [
 export default function Education() {
   const [query, setQuery] = useState("");
   const [activeChat, setActiveChat] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
   useEnterOnView();
 
   const keyword = query.trim().toLowerCase();
@@ -484,16 +486,35 @@ export default function Education() {
               })}
             </div>
 
-            <div key={activeChat} className="cs-swap mt-6 grid gap-6 sm:grid-cols-[220px_1fr] sm:gap-8">
-              <div className="relative mx-auto w-full max-w-[220px] sm:h-full">
-                <div className="overflow-hidden rounded-xl shadow-lg sm:h-full">
-                  <img
-                    src={chatExamples[activeChat].image}
-                    alt={chatExamples[activeChat].alt}
-                    className="aspect-[9/18] w-full object-cover object-top sm:h-full"
-                  />
-                </div>
-              </div>
+            <div key={activeChat} className="cs-swap mt-6 grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start md:gap-8">
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                aria-label={`Perbesar contoh chat: ${chatExamples[activeChat].title}`}
+                className="group relative mx-auto block w-full max-w-[520px] cursor-zoom-in overflow-hidden rounded-2xl shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#47a8e4]/40"
+              >
+                <img
+                  src={chatExamples[activeChat].image}
+                  alt=""
+                  className="h-auto w-full transition duration-300 group-hover:scale-[1.02]"
+                />
+                <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-[#1F4E79] shadow-md">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
+                  </svg>
+                  Ketuk untuk memperbesar
+                </span>
+              </button>
 
               <div className="flex flex-col rounded-2xl bg-white p-5 shadow-sm sm:p-6">
                 <h3 className="text-xl font-bold text-[#26384A]">
@@ -533,6 +554,13 @@ export default function Education() {
               </div>
             </div>
           </div>
+          {zoomOpen && (
+            <ImageLightbox
+              src={chatExamples[activeChat].image}
+              alt={`Contoh chat: ${chatExamples[activeChat].title}`}
+              onClose={() => setZoomOpen(false)}
+            />
+          )}
           <ChapterQuiz title="Kuis Bab 2 · Kamu harus gimana?" questions={quizBab2} />
         </section>
 
