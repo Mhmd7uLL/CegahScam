@@ -3,6 +3,7 @@ import BackLink from "../../components/BackLink";
 import RiskGauge from "../../components/RiskGauge";
 import Robot from "../../components/Robot";
 import OfficialContactsCard from "../../components/OfficialContactsCard";
+import SupportContactCard from "../../components/SupportContactCard";
 import { downloadAnalysisReport, resolveContacts } from "../../lib/analysisReport";
 import robot from "../../assets/Robots/robot-mikir.webp";
 
@@ -97,7 +98,6 @@ export default function ResultPhone() {
   const levelName = risk.label.replace("Risiko ", "");
   const rekomendasi = data?.recommendations ?? [];
   const scamType = data?.scam_type ?? null;
-  const recommendedBank = data?.official_contact?.name ?? data?.bank_name ?? data?.bank;
   const subject = location.state?.subject ?? "";
   const contactList = resolveContacts(data?.official_contact, data?.official_contacts);
 
@@ -163,41 +163,13 @@ export default function ResultPhone() {
             <RiskGauge value={skor} size={290} colors={risk.gaugeColors} />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-4">
             <OfficialContactsCard
               contacts={data?.official_contacts}
               primary={data?.official_contact}
             />
 
-            <div className="flex flex-col gap-3 rounded-3xl bg-[#5A87B8] p-5 text-white shadow-lg shadow-[#5A87B8]/30">
-              <p className="text-[13px] font-semibold">Rekomendasi Bank</p>
-
-              <ul className="flex flex-col gap-2.5">
-                {recommendedBank ? (
-                  <li>
-                    <a
-                      href="#"
-                      onClick={(e) => e.preventDefault()}
-                      className="group flex items-center gap-2 text-[12px] font-medium"
-                    >
-                      <span
-                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[7px] font-bold text-[#52789A]"
-                      >
-                        {recommendedBank.slice(0, 3).toUpperCase()}
-                      </span>
-                      <span className="whitespace-nowrap group-hover:underline">
-                        {recommendedBank}
-                      </span>
-                      <ChevronRightIcon className="ml-auto h-3 w-3 shrink-0 opacity-80" />
-                    </a>
-                  </li>
-                ) : (
-                  <li className="text-[12px] leading-relaxed text-white/80">
-                    Belum ada rekomendasi bank dari hasil analisis.
-                  </li>
-                )}
-              </ul>
-            </div>
+            <SupportContactCard />
           </div>
         </div>
 
@@ -296,21 +268,21 @@ export default function ResultPhone() {
         </div>
       </section>
 
-      <div className="mt-7 grid items-center gap-8 rounded-[36px] px-2 py-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="relative flex flex-col items-center sm:flex-row sm:items-start sm:justify-center">
+      <div className="mt-7 grid items-center gap-8 rounded-[36px] px-2 py-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+        <div className="relative flex flex-col items-center">
           <Robot
             src={robot}
             alt="Maskot CegahScam"
             motion="sway"
             interactive
-            className="order-2 w-45 object-contain drop-shadow-xl sm:order-1 sm:w-52"
+            className="w-45 object-contain drop-shadow-xl sm:w-52"
           />
 
-          <div className="relative order-1 mb-1 rounded-[26px] bg-linear-to-br from-[#5BA7F2] to-[#3D8FE0] px-5 py-2.5 text-center shadow-lg shadow-[#5BA7F2]/30 sm:order-2 sm:mb-0 sm:mt-6 sm:text-left">
+          <div className="relative mb-3 rounded-[26px] bg-linear-to-br from-[#5BA7F2] to-[#3D8FE0] px-5 py-2.5 text-center shadow-lg shadow-[#5BA7F2]/30">
             <p className="whitespace-nowrap text-[17px] font-bold text-white">
               Tetap Waspada, Yo!
             </p>
-            <span className="absolute -bottom-1 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 rounded-xs bg-[#4B9BE8] sm:-left-1.5 sm:bottom-3 sm:translate-x-0" />
+            <span className="absolute -bottom-1 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 rounded-xs bg-[#4B9BE8]" />
           </div>
         </div>
 
@@ -359,23 +331,6 @@ function InfoIcon({ className = "" }: { className?: string }) {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 11v5" />
       <path d="M12 8h.01" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="m9 18 6-6-6-6" />
     </svg>
   );
 }

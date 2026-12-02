@@ -13,6 +13,7 @@ import LoadingOverlay from "../../components/LoadingOverlay";
 import useQuotaGate from "../../hooks/useQuotaGate";
 import { errorMessage, readApiResponse } from "../../lib/apiResponse";
 import { shorten } from "../../lib/history";
+import { buildEvidencePreview, setEvidencePreview } from "../../lib/evidencePreview";
 
 type DataBreachDraft = {
   jenisData: string[];
@@ -184,6 +185,7 @@ export default function DataBreach() {
           state: { result: data, form },
         },
       });
+      setEvidencePreview(fileBukti.name, await buildEvidencePreview(fileBukti));
       navigate("/report/data", { state: { result: data, form } });
     } catch (error) {
       console.error("Terjadi kesalahan:", error);

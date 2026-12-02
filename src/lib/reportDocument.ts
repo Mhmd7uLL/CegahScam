@@ -227,6 +227,10 @@ const REPORT_CSS = `
   .contact-name { font-size: 8.8pt; font-weight: 700; color: var(--ink); margin: 0; }
   .contact-detail { font-size: 8.8pt; color: var(--muted); margin: 2px 0 0; }
 
+  figure.evidence { margin: 0; }
+  figure.evidence img { display: block; max-width: 100%; max-height: 120mm; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; }
+  figure.evidence figcaption { margin-top: 6px; font-size: 7.6pt; color: var(--faint); }
+
   .notice { margin-top: 22px; font-size: 8.4pt; color: var(--muted); page-break-inside: avoid; }
   .notice strong { color: var(--muted); font-weight: 700; }
 
@@ -403,15 +407,24 @@ export function printReportDocument(options: ReportDocumentOptions): void {
     window.setTimeout(() => printWindow.print(), 150);
   };
 
-  const waitForLogo = () => {
-    const logo = printWindow.document.querySelector("img");
-    if (logo && !logo.complete) {
-      logo.addEventListener("load", triggerPrint, { once: true });
-      logo.addEventListener("error", triggerPrint, { once: true });
-      window.setTimeout(triggerPrint, 1500);
-    } else {
+  const waitForImages = () => {
+    const pending = Array.from(printWindow.document.images).filter(
+      (img) => !img.complete,
+    );
+    if (pending.length === 0) {
       triggerPrint();
+      return;
     }
+    let left = pending.length;
+    const done = () => {
+      left -= 1;
+      if (left <= 0) triggerPrint();
+    };
+    pending.forEach((img) => {
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
+    window.setTimeout(triggerPrint, 3000);
   };
 
   const fonts = printWindow.document.fonts;
@@ -420,11 +433,11 @@ export function printReportDocument(options: ReportDocumentOptions): void {
     const proceed = () => {
       if (settled) return;
       settled = true;
-      waitForLogo();
+      waitForImages();
     };
     fonts.ready.then(proceed).catch(proceed);
     window.setTimeout(proceed, 2500);
   } else {
-    waitForLogo();
+    waitForImages();
   }
 }

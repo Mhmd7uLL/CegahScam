@@ -13,6 +13,7 @@ import LoadingOverlay from "../../components/LoadingOverlay";
 import useQuotaGate from "../../hooks/useQuotaGate";
 import { errorMessage, readApiResponse } from "../../lib/apiResponse";
 import { shorten } from "../../lib/history";
+import { buildEvidencePreview, setEvidencePreview } from "../../lib/evidencePreview";
 
 type FinancialDraft = {
   jenisBank: string;
@@ -226,6 +227,7 @@ export default function Financial() {
         state: { result: data, form },
       },
     });
+    setEvidencePreview(fileBukti.name, await buildEvidencePreview(fileBukti));
     navigate("/report/financial", { state: { result: data, form } });
     } catch (error) {
       console.error("Error submitting report:", error);

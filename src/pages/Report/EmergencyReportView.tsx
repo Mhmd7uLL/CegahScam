@@ -19,6 +19,7 @@ import type { ReportDetailRow } from "../../lib/reportDocument";
 import { displayPhone } from "../../lib/phone";
 import usePageTitle from "../../hooks/usePageTitle";
 import { markRevision } from "../../lib/quota";
+import { getEvidencePreview } from "../../lib/evidencePreview";
 
 type ActionStep = {
   title: string;
@@ -388,6 +389,7 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
   const response = location.state?.result as EmergencyResult | undefined;
   const form = location.state?.form as EmergencyReportForm | undefined;
   const data = response?.result ?? response?.data ?? response;
+  const evidenceImage = getEvidencePreview(form?.bukti);
   const detailRows = buildDetailRows(form, kind);
 
   const [copied, setCopied] = useState(false);
@@ -558,6 +560,16 @@ export default function EmergencyReportView({ kind }: EmergencyReportViewProps) 
           title: "Kronologi Kejadian",
           html: buildParagraphHtml(summary),
         },
+        ...(evidenceImage
+          ? [
+              {
+                title: "Lampiran Bukti",
+                html: `<figure class="evidence"><img src="${evidenceImage}" alt="Bukti yang dilampirkan pelapor" /><figcaption>${escapeHtml(
+                  form?.bukti ?? "",
+                )}</figcaption></figure>`,
+              },
+            ]
+          : []),
         {
           title: "Permohonan Tindak Lanjut",
           html: buildParagraphHtml(letter.request),

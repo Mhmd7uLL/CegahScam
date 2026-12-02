@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import analysisRouter from "./routes/analysis.routes";
 import emergencyRouter from "./routes/emergency.router";
+import supportRouter from "./routes/support.routes";
 const app = express();
 
 // Middleware
@@ -11,6 +12,7 @@ app.use(express.json());
 // Routes
 app.use("/api/analysis", analysisRouter);
 app.use ("/api/emergency", emergencyRouter);
+app.use("/api/support", supportRouter);
 
 app.get("/", (_, res) => {
   res.send("CegahScam API is running.");
